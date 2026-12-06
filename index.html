@@ -1194,7 +1194,11 @@
           and decide what the player does at each age before production art and systems begin.
         </p>
         <p class="purpose-note">
-          Built in <strong style="color: var(--foam); font-weight: 500;">Godot</strong>. Player-facing copy lives in translation files (start locale: English).
+          Built in <strong style="color: var(--foam); font-weight: 500;">Godot</strong> as a
+          <strong style="color: var(--foam); font-weight: 500;">3D game</strong>, running
+          <strong style="color: var(--foam); font-weight: 500;">fullscreen</strong> by default.
+          Art direction targets a <strong style="color: var(--foam); font-weight: 500;">realistic look</strong> for fish, rivers, predators, and environment assets.
+          Player-facing copy lives in translation files (start locale: English).
           Use the chapters below as a step-by-step build of the idea: premise → biology →
           world levels → diet, oxygen &amp; stress per stage → predators / prey NPCs →
           core loop → open design questions.
@@ -1461,9 +1465,13 @@
             <li><strong style="color: var(--foam); font-weight: 500;">New Game</strong> — create a profile (enter a name), then go to Choose waters.</li>
             <li><strong style="color: var(--foam); font-weight: 500;">Continue</strong> — resume the last active save (hidden if none).</li>
             <li><strong style="color: var(--foam); font-weight: 500;">Load</strong> — pick a saved profile / slot.</li>
-            <li><strong style="color: var(--foam); font-weight: 500;">Settings</strong> — audio, language, bar colors, controls remap (cfg-backed).</li>
+            <li><strong style="color: var(--foam); font-weight: 500;">Settings</strong> — audio, language, display (fullscreen default), bar colors, controls remap (cfg-backed).</li>
             <li><strong style="color: var(--foam); font-weight: 500;">Quit</strong> — exit to desktop.</li>
           </ul>
+          <p style="margin-top: 0.75rem;">
+            During a run, <kbd>Esc</kbd> <strong style="color: var(--foam); font-weight: 500;">pauses the game</strong> and shows the menu overlay
+            (Continue, Save / Load, Settings, Quit to main menu). Time, AI, and currents freeze until the player resumes.
+          </p>
           <p style="margin-top: 0.75rem;">
             Games are saved automatically at level boundaries and on quit-to-menu; manual save can sit in Settings later.
             Profile name is the player identity shown on the map and HUD.
@@ -1472,6 +1480,10 @@
 autosave_on_level_end = true
 autosave_on_quit_menu = true
 max_slots_per_profile = 5
+
+[pause]
+key = Escape
+freeze_world = true
 
 [profile]
 name_min_chars = 2
@@ -1506,6 +1518,7 @@ name_max_chars = 24</div>
           <ul>
             <li>Map scope v1: <strong style="color: var(--foam); font-weight: 500;">Europe</strong> (later continents unlock later).</li>
             <li>Base art is a <strong style="color: var(--foam); font-weight: 500;">topographic map</strong> — terrain relief, mountains, forests, lakes, coasts, and capital cities (Oslo, Stockholm, Helsinki, Copenhagen, …).</li>
+            <li><strong style="color: var(--foam); font-weight: 500;">Mouse wheel</strong> zooms the map in and out within cfg min/max limits (no infinite zoom).</li>
             <li>Rivers are mouse-selectable markers. Hover → tooltip. Click → confirm dialog.</li>
             <li>Confirm → Stage 1 on that river with that profile. Cancel → stay on map.</li>
             <li>Tooltip fields (cfg per river): water quality, summer climate (cool / hot), water level, accidents / incidents, plus short flavor.</li>
@@ -1544,6 +1557,9 @@ name_max_chars = 24</div>
           </table>
           <div class="cfg-block">[map.europe]
 rivers = morrum, glomma, orkla, alta
+zoom_min = 0.75
+zoom_max = 2.5
+zoom_wheel_step = 0.1
 
 [river.alta]
 water_quality = excellent
@@ -1575,7 +1591,8 @@ accidents     = none</div>
       <p class="chapter-label">Chapter 06</p>
       <h2>Game mechanics</h2>
       <p class="section-lead">
-        How the river reads, how the fish moves, and how each stage’s levels are scored.
+        How the river reads, how the fish moves (including turning up- or downriver with a following camera),
+        and how each stage’s levels are scored. World objects use realistic motion and consistent real-world scale.
         Tunable numbers live in cfg files so timers, day length, and HUD colors can be reparametered without code changes.
       </p>
 
@@ -1586,12 +1603,14 @@ accidents     = none</div>
           <p>
             Chase cam: the camera <strong style="color: var(--foam); font-weight: 500;">always films the fish from behind</strong>
             (tail toward the lens), with a <strong style="color: var(--foam); font-weight: 500;">~45° elevated tilt</strong>.
-            Looking past the fish you see further up the river — <em>surface</em> stretching ahead, and below the midline the
-            <em>underwater section</em> of that same reach (predators, lies, current lanes).
+            The fish can <strong style="color: var(--foam); font-weight: 500;">turn and swim either way</strong> — upriver or downriver.
+            When it turns, the <strong style="color: var(--foam); font-weight: 500;">camera rotates with it</strong>, so “ahead” is always the direction the fish faces
+            (surface + underwater bands stay in front of the swim path).
           </p>
           <ul>
-            <li>Always behind the player fish — camera yaws with facing so forward stays “up river / ahead”</li>
-            <li>Look-ahead: next riffle, pool, and hazard stay readable before you arrive</li>
+            <li>Turn with <kbd>Q</kbd> / <kbd>E</kbd>; strafe with <kbd>A</kbd> / <kbd>D</kbd> — swim upriver or downriver once facing that way</li>
+            <li>Camera yaws with the fish so the lens stays behind the tail after every turn</li>
+            <li>Look-ahead in facing direction: next riffle, pool, hazard, or predator stay readable</li>
             <li>Surface band: insects, bird shadows, whitewater foam</li>
             <li>Underwater band: bed structure, cool vs warm pockets</li>
             <li>Deep dive: surface band can leave the frame (see Controls)</li>
@@ -1873,7 +1892,7 @@ weight_max_g  = 45000
       <p class="chapter-label">Chapter 07</p>
       <h2>Control mechanics</h2>
       <p class="section-lead">
-        Keyboard scheme for river play. Burst and jump spend heavy Stamina and add a little Stress;
+        Keyboard + mouse for river play. Burst and jump spend heavy Stamina and add a little Stress;
         binding values stay in cfg so pads can mirror the same actions later.
       </p>
       <div class="mech-grid two">
@@ -1881,14 +1900,29 @@ weight_max_g  = 45000
           <ul class="control-list">
             <li>
               <strong class="label">Move</strong>
-              <div class="key-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
-              Swim on the horizontal plane (forward / strafe / back). Camera stays behind the fish and looks ahead.
+              <div class="key-row"><kbd>W</kbd> forward · <kbd>S</kbd> back · <kbd>A</kbd> / <kbd>D</kbd> strafe</div>
+              Swim relative to facing: W/S along the swim axis, A/D strafe sideways. The fish may face upriver or downriver once turned.
+            </li>
+            <li>
+              <strong class="label">Turn</strong>
+              <div class="key-row"><kbd>Q</kbd> / <kbd>E</kbd></div>
+              Rotate the player fish left / right. The camera yaws with the turn and stays behind the tail.
             </li>
             <li>
               <strong class="label">Depth</strong>
               <div class="key-row"><kbd>Shift</kbd> up · <kbd>Ctrl</kbd> down</div>
               Left Shift rises toward the surface; Left Ctrl sinks. Needed to take surface insects or hug the bed.
               Dive deep enough and the <strong style="color: var(--foam); font-weight: 500;">surface band leaves the frame</strong> — only the water column remains until you rise again.
+            </li>
+            <li>
+              <strong class="label">Zoom</strong>
+              <div class="key-row"><kbd>Mouse wheel</kbd></div>
+              Zoom camera in / out within cfg min–max limits (same idea on the Choose waters map).
+            </li>
+            <li>
+              <strong class="label">Pause / menu</strong>
+              <div class="key-row"><kbd>Esc</kbd></div>
+              Interrupts play, freezes the world, and shows the menu overlay. Esc again or Continue resumes.
             </li>
             <li>
               <strong class="label">Burst</strong>
@@ -1911,15 +1945,27 @@ weight_max_g  = 45000
             <li>Underpowered vs size in current still drains Stamina during/after the surge (see Mechanics).</li>
           </ul>
           <div class="cfg-block">[controls]
-move           = WASD
+forward        = W
+back           = S
+strafe_left    = A
+strafe_right   = D
+turn_left      = Q
+turn_right     = E
 depth_up       = LeftShift
 depth_down     = LeftCtrl
 burst          = Space
 jump           = SpaceDoubleTap
+pause_menu     = Escape
+zoom           = MouseWheel
 burst_stamina  = high
 burst_stress   = low
 jump_stamina   = very_high
 jump_stress    = low
+
+[camera.zoom]
+min = 0.8
+max = 1.6
+wheel_step = 0.05
 
 [camera.depth]
 surface_visible_until = mid
@@ -3284,20 +3330,28 @@ ladder_step_stamina  = high</div>
       <p class="chapter-label">Chapter 14</p>
       <h2>Tech &amp; localization</h2>
       <p class="section-lead">
-        <strong style="color: var(--foam); font-weight: 500;">Engine: Godot.</strong>
+        <strong style="color: var(--foam); font-weight: 500;">Engine: Godot · 3D · fullscreen.</strong>
         All player-facing strings are keyed in translation files — never hard-coded in scenes or scripts for display text.
       </p>
       <div class="mech-grid two">
         <article class="mech-card">
           <h3>Rules</h3>
           <ul>
-            <li>Project ships in <strong style="color: var(--foam); font-weight: 500;">Godot</strong> (scenes, gameplay, UI, saves).</li>
+            <li>Project ships in <strong style="color: var(--foam); font-weight: 500;">Godot</strong> as a <strong style="color: var(--foam); font-weight: 500;">3D game</strong> (3D world, fish, river, predators; UI overlays on top).</li>
+            <li>Assets aim for a <strong style="color: var(--foam); font-weight: 500;">realistic look</strong> — materials, proportions, and lighting read as natural wildlife / river ecology, not cartoon stylization.</li>
+            <li>All animated objects use <strong style="color: var(--foam); font-weight: 500;">realistic motion</strong> (swim cycles, bird strikes, current drift, insect flutter — no floaty / arcade snaps).</li>
+            <li><strong style="color: var(--foam); font-weight: 500;">Relative scale must match</strong>: player fish, predators, prey, and props share one real-world scale so a fry, trout, and heron read correctly next to each other.</li>
+            <li>Default display mode is <strong style="color: var(--foam); font-weight: 500;">fullscreen</strong> (windowed optional later via Settings / cfg).</li>
             <li>Every UI label, tooltip, menu line, river name, confirm dialog, HUD hint, and tutorial string uses a <strong style="color: var(--foam); font-weight: 500;">translation key</strong> (Godot <code>tr()</code> / CSV or PO).</li>
             <li>Gameplay numbers stay in cfg; wording stays in locale files so copy can change without code.</li>
             <li><strong style="color: var(--foam); font-weight: 500;">Start locale: English</strong> (<code>en</code>). More languages can be added as extra translation files later.</li>
             <li>Concept page English copy is the source reference for the first <code>en</code> pass.</li>
           </ul>
-          <div class="cfg-block">[locale]
+          <div class="cfg-block">[display]
+mode = fullscreen
+; windowed allowed via Settings later
+
+[locale]
 default = en
 fallback = en
 

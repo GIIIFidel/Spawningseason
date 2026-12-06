@@ -52,7 +52,25 @@
     "stage-smolt": "01a24bdf-3f8b-77e4-89e6-a2d93962867d",
     "stage-grilse": "01a24bdf-41f5-77b1-97a4-2d42314e008f",
     "stage-adult": "01a24bdf-43b3-746c-a62d-6c090d5e7041",
-    "stage-spawner": "01a24bdf-4576-727e-9acf-384995119a8d"
+    "stage-spawner": "01a24bdf-4576-727e-9acf-384995119a8d",
+    "model-alevin-3d": "01a24c54-be86-7556-9363-53d7f1b52514",
+    "model-dragonfly-larva-3d": "01a24c54-c19d-7541-9f45-e90ddb2bc40d"
+  },
+  "godot_models": {
+    "alevin": {
+      "task_id": "01a24c54-be86-7556-9363-53d7f1b52514",
+      "ai_model": "meshy-7.1",
+      "texture_model": "meshy-7",
+      "format": "glb",
+      "path": "Gamedata/spawningseason/assets/models/alevin/alevin.glb"
+    },
+    "dragonfly_larva": {
+      "task_id": "01a24c54-c19d-7541-9f45-e90ddb2bc40d",
+      "ai_model": "meshy-7.1",
+      "texture_model": "meshy-7",
+      "format": "glb",
+      "path": "Gamedata/spawningseason/assets/models/dragonfly_larva/dragonfly_larva.glb"
+    }
   },
   "archived": {
     "plankton-old": {
