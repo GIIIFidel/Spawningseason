@@ -1,6 +1,24 @@
 {
   "model": "nano-banana-2-lite",
-  "skipped": ["fisherman"],
+  "repo": "C:\\Users\\Hans\\Documents\\Spawningseason\\Spawningseason",
+  "skipped": [
+    "fisherman",
+    "net"
+  ],
+  "pending": {
+    "fishing-boat": {
+      "status": "pending",
+      "reason": "Needs a different approach; first-pass image parked, not approved as final.",
+      "task_id": "01a24bbe-33f9-7709-8afb-22c13b2ff028",
+      "file": "pending/fishing-boat.png"
+    },
+    "net": {
+      "status": "pending",
+      "reason": "Must be remade differently; first-pass removed from active refs.",
+      "task_id": "01a24bbe-307b-737b-828c-70a033a20882",
+      "file": null
+    }
+  },
   "tasks": {
     "small-trout": "01a24bbd-59db-77a6-8b00-12bc7e1ac805",
     "trout": "01a24bbd-5ca8-7564-b4d0-432edf5c8aa4",
@@ -24,9 +42,7 @@
     "cod-m": "01a24bbe-2454-70e0-b444-f1a1110310ac",
     "cod-l": "01a24bbe-2805-75ac-90ce-3aac08ab3189",
     "plankton": "01a24bbe-2a89-7393-93df-c6661c1e23af",
-    "small-insects": "01a24bbe-2d0c-7418-9aff-304518c56722",
-    "net": "01a24bbe-307b-737b-828c-70a033a20882",
-    "fishing-boat": "01a24bbe-33f9-7709-8afb-22c13b2ff028"
+    "small-insects": "01a24bbe-2d0c-7418-9aff-304518c56722"
   },
-  "notes": "Multi-view subjects have _0 _1 _2 (front/side/back). Props are single images. Fisherman skipped."
+  "notes": "Multi-view subjects have _0 _1 _2 (front/side/back). Net removed from active set for remake. Fishing boat marked pending. Fisherman skipped."
 }
