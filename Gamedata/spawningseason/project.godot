@@ -11,17 +11,29 @@ config_version=5
 [application]
 
 config/name="Spawningseason"
+run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
+
 [display]
 
+window/size/mode=3
+window/size/viewport_width=1152
+window/size/viewport_height=648
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
 [dotnet]
 
 project/assembly_name="Spawningseason"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg")
 
 [physics]
 
@@ -32,3 +44,65 @@ project/assembly_name="Spawningseason"
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+
+
+[input]
+
+turn_left={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":81)]}
+
+turn_right={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":69)]}
+
+swim_forward={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":87),Object(InputEventKey,"physical_keycode":4194320)]}
+
+swim_back={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":83),Object(InputEventKey,"physical_keycode":4194322)]}
+
+swim_left={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":65),Object(InputEventKey,"physical_keycode":4194319)]}
+
+swim_right={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":68),Object(InputEventKey,"physical_keycode":4194321)]}
+
+rise={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":4194325, "location":1)]}
+
+dive={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":4194326, "location":1)]}
+
+surge={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":32)]}
+
+pause_river={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":4194305)]}
+
+zoom_in={"deadzone":0.2,"events":[Object(InputEventMouseButton,"button_index":4)]}
+
+zoom_out={"deadzone":0.2,"events":[Object(InputEventMouseButton,"button_index":5)]}
+
+[river_controls]
+turn_degrees_per_second=150.0
+zoom_min=0.8
+zoom_max=1.6
+zoom_step=0.05
+double_tap_seconds=0.3
+jump_depth=0.65
+burst_stamina=22.0
+jump_stamina=37.0
+burst_stress=3.0
+jump_stress=5.0
+power=0.4
+agility=0.8
+
+[fish_hud]
+power_color="#E05555"
+agility_color="#4D8EF0"
+stamina_color="#3DBF7A"
+stress_color="#E8B84A"
+low_stamina_pct=20.0
+high_stress_pct=75.0
+
+[morrum]
+duration_seconds=180.0
+seconds_per_day=60.0
+base_temp_c=8.0
+warning_temp_c=13.0
+critical_temp_c=15.0
+length_min_cm=1.0
+length_max_cm=3.0
+weight_min_g=10.0
+weight_max_g=25.0
+current_drain=0.35
+heavy_current_drain=0.85
