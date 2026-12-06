@@ -1139,16 +1139,19 @@
         <li><a href="#premise">01 Premise</a></li>
         <li><a href="#stages">02 Life stages</a></li>
         <li><a href="#levels">03 Levels</a></li>
-        <li><a href="#mechanics">04 Mechanics</a></li>
+        <li><a href="#menu">04 Menu &amp; saves</a></li>
+        <li><a href="#waters">05 Choose waters</a></li>
+        <li><a href="#mechanics">06 Mechanics</a></li>
         <li class="sub"><a href="#mech-camera">Camera</a></li>
         <li class="sub"><a href="#mech-currents">Currents</a></li>
         <li class="sub"><a href="#mech-temperature">Temperature</a></li>
         <li class="sub"><a href="#mech-stats">Fish stats</a></li>
         <li class="sub"><a href="#mech-size">Size &amp; weight</a></li>
         <li class="sub"><a href="#mech-stage1">Stage 1 larva</a></li>
-        <li><a href="#controls">05 Controls</a></li>
-        <li><a href="#pollution">06 Pollution</a></li>
-        <li><a href="#feeding">07 Diet &amp; stress</a></li>
+        <li><a href="#controls">07 Controls</a></li>
+        <li><a href="#pollution">08 Pollution</a></li>
+        <li><a href="#dams">09 Dams &amp; ladders</a></li>
+        <li><a href="#feeding">10 Diet &amp; stress</a></li>
         <li class="sub"><a href="#diet-alevin">Alevin</a></li>
         <li class="sub"><a href="#diet-fry">Fry</a></li>
         <li class="sub"><a href="#diet-parr">Parr</a></li>
@@ -1156,10 +1159,11 @@
         <li class="sub"><a href="#diet-grilse">Grilse</a></li>
         <li class="sub"><a href="#diet-adult">Adult</a></li>
         <li class="sub"><a href="#diet-spawner">Spawner</a></li>
-        <li><a href="#npcs">08 Predators &amp; NPCs</a></li>
-        <li><a href="#loop">09 Core loop</a></li>
-        <li><a href="#species">10 Species</a></li>
-        <li><a href="#next">11 Next decisions</a></li>
+        <li><a href="#npcs">11 Predators &amp; NPCs</a></li>
+        <li><a href="#loop">12 Core loop</a></li>
+        <li><a href="#species">13 Species</a></li>
+        <li><a href="#tech">14 Tech &amp; i18n</a></li>
+        <li><a href="#next">15 Next decisions</a></li>
       </ul>
     </div>
   </nav>
@@ -1190,6 +1194,7 @@
           and decide what the player does at each age before production art and systems begin.
         </p>
         <p class="purpose-note">
+          Built in <strong style="color: var(--foam); font-weight: 500;">Godot</strong>. Player-facing copy lives in translation files (start locale: English).
           Use the chapters below as a step-by-step build of the idea: premise → biology →
           world levels → diet, oxygen &amp; stress per stage → predators / prey NPCs →
           core loop → open design questions.
@@ -1442,8 +1447,131 @@
       </div>
     </section>
 
-    <section id="mechanics">
+    <section id="menu">
       <p class="chapter-label">Chapter 04</p>
+      <h2>Menu &amp; saves</h2>
+      <p class="section-lead">
+        Boot into a main menu. Profiles and save slots persist runs so players can leave and return
+        without losing a life cycle mid-river.
+      </p>
+      <div class="mech-grid two">
+        <article class="mech-card">
+          <h3>Main menu</h3>
+          <ul>
+            <li><strong style="color: var(--foam); font-weight: 500;">New Game</strong> — create a profile (enter a name), then go to Choose waters.</li>
+            <li><strong style="color: var(--foam); font-weight: 500;">Continue</strong> — resume the last active save (hidden if none).</li>
+            <li><strong style="color: var(--foam); font-weight: 500;">Load</strong> — pick a saved profile / slot.</li>
+            <li><strong style="color: var(--foam); font-weight: 500;">Settings</strong> — audio, language, bar colors, controls remap (cfg-backed).</li>
+            <li><strong style="color: var(--foam); font-weight: 500;">Quit</strong> — exit to desktop.</li>
+          </ul>
+          <p style="margin-top: 0.75rem;">
+            Games are saved automatically at level boundaries and on quit-to-menu; manual save can sit in Settings later.
+            Profile name is the player identity shown on the map and HUD.
+          </p>
+          <div class="cfg-block">[saves]
+autosave_on_level_end = true
+autosave_on_quit_menu = true
+max_slots_per_profile = 5
+
+[profile]
+name_min_chars = 2
+name_max_chars = 24</div>
+        </article>
+        <article class="mech-card">
+          <h3>Menu drafts</h3>
+          <div class="draft-gallery" style="margin-top: 0.75rem;">
+            <figure>
+              <img src="meshy_refs/menu-main.jpg" alt="Main menu design draft" loading="lazy" />
+              <figcaption>Main menu — New Game, Continue, Load, Settings, Quit</figcaption>
+            </figure>
+            <figure>
+              <img src="meshy_refs/menu-new-profile.jpg" alt="New game profile name draft" loading="lazy" />
+              <figcaption>New Game — enter name → create profile</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="waters">
+      <p class="chapter-label">Chapter 05</p>
+      <h2>Choose waters</h2>
+      <p class="section-lead">
+        After a profile exists, pick a waterway from a <strong style="color: var(--foam); font-weight: 500;">global map</strong>
+        (Europe first). Mouse hover shows river intel; click asks to confirm the start.
+      </p>
+      <div class="mech-grid two">
+        <article class="mech-card">
+          <h3>Flow</h3>
+          <ul>
+            <li>Map scope v1: <strong style="color: var(--foam); font-weight: 500;">Europe</strong> (later continents unlock later).</li>
+            <li>Rivers are mouse-selectable markers. Hover → tooltip. Click → confirm dialog.</li>
+            <li>Confirm → Stage 1 on that river with that profile. Cancel → stay on map.</li>
+            <li>Tooltip fields (cfg per river): water quality, summer climate (cool / hot), water level, accidents / incidents, plus short flavor.</li>
+          </ul>
+          <h3 style="margin-top: 1.25rem;">First rivers</h3>
+          <table class="size-table">
+            <thead>
+              <tr>
+                <th>River</th>
+                <th>Country</th>
+                <th>Example intel (cfg)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mörrum</td>
+                <td>Sweden</td>
+                <td>Quality good · Summer warm · Level medium · Accidents low</td>
+              </tr>
+              <tr>
+                <td>Glomma</td>
+                <td>Norway</td>
+                <td>Quality fair · Summer cool · Level high · Accidents none</td>
+              </tr>
+              <tr>
+                <td>Orkla</td>
+                <td>Norway</td>
+                <td>Quality good · Summer cool · Level medium · Accidents none</td>
+              </tr>
+              <tr>
+                <td>Alta</td>
+                <td>Norway</td>
+                <td>Quality excellent · Summer cool · Level high · Accidents none</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="cfg-block">[map.europe]
+rivers = morrum, glomma, orkla, alta
+
+[river.alta]
+water_quality = excellent
+summer        = cool
+water_level   = high
+accidents     = none</div>
+        </article>
+        <article class="mech-card">
+          <h3>Map drafts</h3>
+          <div class="draft-gallery" style="margin-top: 0.75rem; grid-template-columns: 1fr;">
+            <figure>
+              <img src="meshy_refs/map-europe-rivers.jpg" alt="Europe river map without tooltip" loading="lazy" />
+              <figcaption>Map — Mörrum, Glomma, Orkla, Alta selectable (no tooltip)</figcaption>
+            </figure>
+            <figure>
+              <img src="meshy_refs/map-europe-hover.jpg" alt="Europe river map with hover tooltip" loading="lazy" />
+              <figcaption>Hover tooltip — quality, summer, level, accidents</figcaption>
+            </figure>
+            <figure>
+              <img src="meshy_refs/map-start-confirm.jpg" alt="Confirm start on selected river dialog" loading="lazy" />
+              <figcaption>Click river → “Start here?” Yes / Cancel</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="mechanics">
+      <p class="chapter-label">Chapter 06</p>
       <h2>Game mechanics</h2>
       <p class="section-lead">
         How the river reads, how the fish moves, and how each stage’s levels are scored.
@@ -1455,26 +1583,26 @@
         <article class="mech-card">
           <h3>General river camera</h3>
           <p>
-            Top-down with a <strong style="color: var(--foam); font-weight: 500;">~45° tilt</strong>,
-            aimed <strong style="color: var(--foam); font-weight: 500;">further up the river</strong>
-            (player near the bottom of the frame, corridor vanishing ahead). Ahead you see the
-            <em>river surface</em> stretching upstream; below the midline you see the
-            <em>underwater section</em> of that same reach — predators, lies, and current lanes in one view.
+            Chase cam: the camera <strong style="color: var(--foam); font-weight: 500;">always films the fish from behind</strong>
+            (tail toward the lens), with a <strong style="color: var(--foam); font-weight: 500;">~45° elevated tilt</strong>.
+            Looking past the fish you see further up the river — <em>surface</em> stretching ahead, and below the midline the
+            <em>underwater section</em> of that same reach (predators, lies, current lanes).
           </p>
           <ul>
-            <li>Look-ahead upriver: next riffle, pool, and hazard stay readable before you arrive</li>
+            <li>Always behind the player fish — camera yaws with facing so forward stays “up river / ahead”</li>
+            <li>Look-ahead: next riffle, pool, and hazard stay readable before you arrive</li>
             <li>Surface band: insects, bird shadows, whitewater foam</li>
-            <li>Underwater band: fish, bed structure, cool vs warm pockets</li>
-            <li>Stage-specific framing can tighten (larva) or open (ocean) later</li>
+            <li>Underwater band: bed structure, cool vs warm pockets</li>
+            <li>Deep dive: surface band can leave the frame (see Controls)</li>
           </ul>
         </article>
         <article class="mech-card">
           <h3>Camera draft</h3>
-          <p>Player low in frame; corridor runs upriver; surface above / underwater below.</p>
+          <p>Behind the fish · ~45° · corridor ahead · surface / underwater split.</p>
           <div class="draft-gallery" style="grid-template-columns: 1fr; margin-top: 0.75rem;">
             <figure>
-              <img src="meshy_refs/gameplay-camera.jpg" alt="Gameplay camera position draft looking upriver" loading="lazy" />
-              <figcaption>45° upriver look-ahead with split surface / underwater bands</figcaption>
+              <img src="meshy_refs/gameplay-camera.jpg" alt="Gameplay camera draft — always filming the fish from behind" loading="lazy" />
+              <figcaption>Camera from behind the fish, looking ahead upriver</figcaption>
             </figure>
           </div>
         </article>
@@ -1550,21 +1678,26 @@ whitewater_from_tier = 3
             <li><strong style="color: var(--foam); font-weight: 500;">Lower stretches</strong> — warmer baseline; still/shallow pockets become dangerous sooner in the day.</li>
             <li>Only sunlight adds heat; night does not warm water further.</li>
             <li>Too warm → red warning wash; stress up, oxygen feel worse (ties to diet chapter).</li>
+            <li><strong style="color: var(--foam); font-weight: 500;">Cold-water hunters:</strong> trout (and similar) stay in cool water — so cold reaches remain dangerous for small fish even when temperature feels “safe.”</li>
           </ul>
           <div class="cfg-block">[river.example]
 base_temp_c          = 8
 lower_stretch_bias_c = +4
 shallow_heat_rate    = 1.6
 deep_heat_rate       = 0.4
-sun_only             = true</div>
+sun_only             = true
+cold_hunter_pref_c   = &lt;= 12</div>
         </article>
         <article class="mech-card">
-          <h3>Temperature draft</h3>
-          <p>Cool spring blues vs warmer lower amber; shallow banks heat first.</p>
-          <div class="draft-gallery" style="grid-template-columns: 1fr; margin-top: 0.75rem;">
+          <h3>Temperature drafts</h3>
+          <div class="draft-gallery" style="margin-top: 0.75rem;">
             <figure>
               <img src="meshy_refs/gameplay-temperature.jpg" alt="Water temperature gameplay draft" loading="lazy" />
               <figcaption>Headwater cool → lower stretch warmer; shallow edges glow first</figcaption>
+            </figure>
+            <figure>
+              <img src="meshy_refs/gameplay-cold-trout.jpg" alt="Cold water trout threat draft" loading="lazy" />
+              <figcaption>Cold clear water still holds trout — high risk for fry / parr</figcaption>
             </figure>
           </div>
         </article>
@@ -1704,12 +1837,12 @@ weight_max_g  = 45000
           <h3>Play space &amp; goal</h3>
           <p>
             Level 1 is a short <strong style="color: var(--foam); font-weight: 500;">upriver corridor</strong>.
-            The camera looks further upstream so you can plan the next lie. Play stays in a
+            Camera stays <strong style="color: var(--foam); font-weight: 500;">behind the fish</strong> and looks ahead upstream so you can plan the next lie. Play stays in a
             <strong style="color: var(--foam); font-weight: 500;">small reachable area</strong>:
             dodge heavy current, predators, and sun-warmed still water while saving energy.
           </p>
           <ul>
-            <li>Facing: always able to <strong style="color: var(--foam); font-weight: 500;">look further up the river</strong> (surface + underwater lanes ahead)</li>
+            <li>Facing: camera from behind → always see further up the river (surface + underwater lanes ahead)</li>
             <li>Move among near lies only — do not clear the whole map; survive and conserve</li>
             <li>Timer counts down from <code>180</code> s (cfg) — default <strong style="color: var(--foam); font-weight: 500;">3 minutes</strong></li>
             <li><code>1 minute = 1 simulated day</code> with bright sun, then night with soft moonlight</li>
@@ -1720,7 +1853,7 @@ weight_max_g  = 45000
         </article>
         <article class="mech-card">
           <h3>Day / night level drafts</h3>
-          <p>Level 1 drafts: 45° view looking further upriver — player near the bottom, corridor ahead; surface + underwater split.</p>
+          <p>Level 1 drafts: behind-the-fish ~45° view looking further upriver; surface + underwater split.</p>
           <div class="draft-gallery">
             <figure>
               <img src="meshy_refs/level-draft-day.jpg" alt="Level 1 larva draft — daytime looking upriver" loading="lazy" />
@@ -1736,7 +1869,7 @@ weight_max_g  = 45000
     </section>
 
     <section id="controls">
-      <p class="chapter-label">Chapter 05</p>
+      <p class="chapter-label">Chapter 07</p>
       <h2>Control mechanics</h2>
       <p class="section-lead">
         Keyboard scheme for river play. Burst and jump spend heavy Stamina and add a little Stress;
@@ -1748,12 +1881,13 @@ weight_max_g  = 45000
             <li>
               <strong class="label">Move</strong>
               <div class="key-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
-              Swim on the horizontal plane (forward / strafe / back). Camera still looks further upriver.
+              Swim on the horizontal plane (forward / strafe / back). Camera stays behind the fish and looks ahead.
             </li>
             <li>
               <strong class="label">Depth</strong>
               <div class="key-row"><kbd>Shift</kbd> up · <kbd>Ctrl</kbd> down</div>
               Left Shift rises toward the surface; Left Ctrl sinks. Needed to take surface insects or hug the bed.
+              Dive deep enough and the <strong style="color: var(--foam); font-weight: 500;">surface band leaves the frame</strong> — only the water column remains until you rise again.
             </li>
             <li>
               <strong class="label">Burst</strong>
@@ -1763,7 +1897,7 @@ weight_max_g  = 45000
             <li>
               <strong class="label">Jump (max height)</strong>
               <div class="key-row"><kbd>Space</kbd> + <kbd>Space</kbd> (double-tap)</div>
-              Leave the water for waterfall steps or obstacles. Needs Power + Agility. Heavy Stamina cost, small Stress spike.
+              Leave the water for waterfall steps or obstacles. Needs Power + Agility. Heavy Stamina cost, small Stress spike. Jump is blocked while too deep to see / reach the surface (cfg depth gate).
             </li>
           </ul>
         </article>
@@ -1784,13 +1918,37 @@ jump           = SpaceDoubleTap
 burst_stamina  = high
 burst_stress   = low
 jump_stamina   = very_high
-jump_stress    = low</div>
+jump_stress    = low
+
+[camera.depth]
+surface_visible_until = mid
+; below mid/deep: surface band fades out of view
+deep_hides_surface    = true</div>
+        </article>
+      </div>
+      <div class="mech-grid two" style="margin-top: 1.5rem;">
+        <article class="mech-card">
+          <h3>Deep dive — surface lost</h3>
+          <p>
+            Near the surface the usual split view holds (surface ahead + underwater).
+            As depth increases, the surface band shrinks and finally disappears — birds, surface insects,
+            and whitewater cues are no longer readable until you climb with Shift.
+          </p>
+        </article>
+        <article class="mech-card">
+          <h3>Draft</h3>
+          <div class="draft-gallery" style="grid-template-columns: 1fr; margin-top: 0.5rem;">
+            <figure>
+              <img src="meshy_refs/controls-deep-dive.jpg" alt="Deep dive: river surface no longer visible" loading="lazy" />
+              <figcaption>Deep dive — surface gone; only the water column</figcaption>
+            </figure>
+          </div>
         </article>
       </div>
     </section>
 
     <section id="pollution">
-      <p class="chapter-label">Chapter 06</p>
+      <p class="chapter-label">Chapter 08</p>
       <h2>Gameplay — pollution</h2>
       <p class="section-lead">
         Lower stretches of rivers carry pollution as a readable hazard. Unhealthy water darkens
@@ -1826,8 +1984,50 @@ growth_mul         = 0.75</div>
       </div>
     </section>
 
+    <section id="dams">
+      <p class="chapter-label">Chapter 09</p>
+      <h2>Dams &amp; fish ladders</h2>
+      <p class="section-lead">
+        On <strong style="color: var(--foam); font-weight: 500;">selected rivers only</strong> (cfg), mid-to-lower
+        stretches can hold dams. They reshape current, starve the corridor of food, and force climbs via fish ladders.
+      </p>
+      <div class="mech-grid two">
+        <article class="mech-card">
+          <h3>Rules</h3>
+          <ul>
+            <li>Placement: <strong style="color: var(--foam); font-weight: 500;">mid → lower river</strong>, never spring headwaters. Flagged per river in cfg.</li>
+            <li>Dam pools <strong style="color: var(--foam); font-weight: 500;">slow the water</strong> (average → slow → none above the wall; spill / ladder below).</li>
+            <li><strong style="color: var(--foam); font-weight: 500;">Almost no food</strong> in dam pools and ladder steps — drift dies; surface insects rare. Passage is about Power, Agility, Stamina — not farming.</li>
+            <li><strong style="color: var(--foam); font-weight: 500;">Fish ladder (Lachtreppe)</strong> — stepped channel: burst / jump between basins to climb past the barrier.</li>
+            <li>Spawners and returning adults use ladders on the climb home; smolt/outmigration may face the reverse path where authored.</li>
+            <li>Slow warm dam pools can stack heat risk in sun; cold dam shadow may still hold trout near the approach.</li>
+          </ul>
+          <div class="cfg-block">[river.selected]
+has_dam              = true
+dam_zone             = mid_lower
+food_mul_dam_pool    = 0.05
+current_above_dam    = slow|none
+fish_ladder          = true
+ladder_step_stamina  = high</div>
+        </article>
+        <article class="mech-card">
+          <h3>Drafts</h3>
+          <div class="draft-gallery" style="margin-top: 0.75rem;">
+            <figure>
+              <img src="meshy_refs/gameplay-dam.jpg" alt="River dam gameplay draft" loading="lazy" />
+              <figcaption>Dam wall, slowed pool above, spill / ladder beside</figcaption>
+            </figure>
+            <figure>
+              <img src="meshy_refs/gameplay-fish-ladder.jpg" alt="Fish ladder Lachtreppe gameplay draft" loading="lazy" />
+              <figcaption>Fish ladder steps — climb with burst / jump, almost no food</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="feeding">
-      <p class="chapter-label">Chapter 07</p>
+      <p class="chapter-label">Chapter 10</p>
       <h2>Diet, oxygen &amp; stress</h2>
       <p class="section-lead">
         What you eat — and whether you eat at all — changes with every stage. Cold, oxygen-rich
@@ -2210,7 +2410,7 @@ growth_mul         = 0.75</div>
     </section>
 
     <section id="npcs">
-      <p class="chapter-label">Chapter 08</p>
+      <p class="chapter-label">Chapter 11</p>
       <h2>Predators &amp; NPCs</h2>
       <p class="section-lead">
         Every named creature is either a threat, a meal, or both depending on your stage and size.
@@ -2291,7 +2491,7 @@ growth_mul         = 0.75</div>
             <h4>Trout</h4>
             <p class="entity-role">Water predator · river resident</p>
           </div>
-          <p class="entity-desc">Full-grown trout holding pools and runs. Hunts fry and parr; competes for insect drift. Becomes prey when the salmon outgrows it (strong smolt, grilse, adult).</p>
+          <p class="entity-desc">Full-grown trout holding pools and runs — especially cool, oxygen-rich water. Cold stretches stay dangerous for fry and parr because trout remain there even when heat is not a threat. Competes for insect drift. Becomes prey when the salmon outgrows it (strong smolt, grilse, adult).</p>
           <div class="ref-gallery" aria-label="Trout reference views">
           <figure>
             <img src="meshy_refs/trout_0.png" alt="Trout — front view" loading="lazy" />
@@ -2314,7 +2514,7 @@ growth_mul         = 0.75</div>
             <div class="stat"><dt>Aggression</dt><dd>5</dd></div>
             <div class="stat"><dt>Nutrition</dt><dd>14 (if player is bigger)</dd></div>
             <div class="stat"><dt>Stress+</dt><dd>+5 when hunting close</dd></div>
-            <div class="stat"><dt>Habitat</dt><dd>River pools &amp; runs</dd></div>
+            <div class="stat"><dt>Habitat</dt><dd>Cool pools &amp; runs</dd></div>
             <div class="stat"><dt>Countermeasure</dt><dd>Hold undercut / heavy cover; leave open mid-water</dd></div>
           </dl>
         </article>
@@ -3043,7 +3243,7 @@ growth_mul         = 0.75</div>
     </section>
 
     <section id="loop">
-      <p class="chapter-label">Chapter 09</p>
+      <p class="chapter-label">Chapter 12</p>
       <h2>Core loop</h2>
       <p class="section-lead">
         Every session answers three questions: Can you eat safely here? Can you grow enough
@@ -3066,7 +3266,7 @@ growth_mul         = 0.75</div>
     </section>
 
     <section id="species">
-      <p class="chapter-label">Chapter 10</p>
+      <p class="chapter-label">Chapter 13</p>
       <h2>Fish you may become</h2>
       <p class="section-lead">
         <strong style="color: var(--foam); font-weight: 500;">Atlantic salmon</strong> is the first playable species
@@ -3079,8 +3279,45 @@ growth_mul         = 0.75</div>
       </p>
     </section>
 
+    <section id="tech">
+      <p class="chapter-label">Chapter 14</p>
+      <h2>Tech &amp; localization</h2>
+      <p class="section-lead">
+        <strong style="color: var(--foam); font-weight: 500;">Engine: Godot.</strong>
+        All player-facing strings are keyed in translation files — never hard-coded in scenes or scripts for display text.
+      </p>
+      <div class="mech-grid two">
+        <article class="mech-card">
+          <h3>Rules</h3>
+          <ul>
+            <li>Project ships in <strong style="color: var(--foam); font-weight: 500;">Godot</strong> (scenes, gameplay, UI, saves).</li>
+            <li>Every UI label, tooltip, menu line, river name, confirm dialog, HUD hint, and tutorial string uses a <strong style="color: var(--foam); font-weight: 500;">translation key</strong> (Godot <code>tr()</code> / CSV or PO).</li>
+            <li>Gameplay numbers stay in cfg; wording stays in locale files so copy can change without code.</li>
+            <li><strong style="color: var(--foam); font-weight: 500;">Start locale: English</strong> (<code>en</code>). More languages can be added as extra translation files later.</li>
+            <li>Concept page English copy is the source reference for the first <code>en</code> pass.</li>
+          </ul>
+          <div class="cfg-block">[locale]
+default = en
+fallback = en
+
+; example keys (CSV / PO)
+; MENU_NEW_GAME=New Game
+; MAP_CONFIRM_START=Start here on {river}?
+; HUD_STAMINA=Stamina
+; RIVER_ALTA=Alta</div>
+        </article>
+        <article class="mech-card">
+          <h3>Why</h3>
+          <p>
+            Keeps menu, map tooltips, and in-level text swappable. Designers edit translation files;
+            engineers keep keys stable. English ships first; German and others plug in without rewriting scenes.
+          </p>
+        </article>
+      </div>
+    </section>
+
     <section id="next">
-      <p class="chapter-label">Chapter 11</p>
+      <p class="chapter-label">Chapter 15</p>
       <h2>What to decide next</h2>
       <p class="section-lead">
         Open questions to fill before prototypes harden. Capture answers here as the concept matures.
@@ -3092,7 +3329,8 @@ growth_mul         = 0.75</div>
         <li data-n="04">Is grilse a full alternate ending path, or a branching mid-game choice with weaker spawn rewards?</li>
         <li data-n="05">Exact energy-saved formula for Stage 1 → Stage 2 growth carry-over.</li>
         <li data-n="06">Burst feed range / facing cone vs predator-detect radius.</li>
-        <li data-n="07">Multiplayer or single life only — and does a successful spawn unlock a descendant run?</li>
+        <li data-n="07">Godot version + translation pipeline (CSV vs PO) and key naming convention.</li>
+        <li data-n="08">Multiplayer or single life only — and does a successful spawn unlock a descendant run?</li>
       </ul>
     </section>
   </main>
