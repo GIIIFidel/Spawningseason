@@ -877,6 +877,253 @@
       color: var(--mist);
       font-weight: 500;
     }
+
+    /* Game mechanics */
+    .mech-grid {
+      display: grid;
+      gap: 1.75rem;
+      margin: 0 0 2.5rem;
+    }
+
+    @media (min-width: 800px) {
+      .mech-grid.two { grid-template-columns: 1fr 1fr; }
+    }
+
+    .mech-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--foam);
+      margin-bottom: 0.55rem;
+    }
+
+    .mech-card p,
+    .mech-card li {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .mech-card ul {
+      margin: 0.65rem 0 0 1.1rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .hud-bars {
+      display: grid;
+      gap: 0.75rem;
+      margin: 1rem 0 0;
+      max-width: 28rem;
+    }
+
+    .hud-bar {
+      display: grid;
+      grid-template-columns: 5.5rem 1fr;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .hud-bar span {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mist);
+    }
+
+    .hud-bar .track {
+      height: 0.55rem;
+      border-radius: 999px;
+      background: rgba(215, 240, 234, 0.1);
+      overflow: hidden;
+    }
+
+    .hud-bar .fill {
+      height: 100%;
+      border-radius: inherit;
+      width: var(--w, 70%);
+    }
+
+    .hud-bar.power .fill { background: var(--bar-power, #e05555); }
+    .hud-bar.agility .fill { background: var(--bar-agility, #4d8ef0); }
+    .hud-bar.stamina .fill { background: var(--bar-stamina, #3dbf7a); }
+    .hud-bar.stress .fill { background: var(--bar-stress, #e8b84a); }
+
+    .cfg-block {
+      margin: 1rem 0 0;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--line);
+      background: rgba(4, 30, 36, 0.55);
+      overflow-x: auto;
+      font-family: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--mist);
+      white-space: pre;
+    }
+
+    .draft-gallery {
+      display: grid;
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (min-width: 800px) {
+      .draft-gallery { grid-template-columns: 1fr 1fr; }
+    }
+
+    .draft-gallery figure {
+      margin: 0;
+    }
+
+    .draft-gallery img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--line);
+    }
+
+    .draft-gallery figcaption {
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--stone);
+    }
+
+    .subhead {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+      color: var(--foam);
+      margin: 2.25rem 0 0.75rem;
+      max-width: 28ch;
+    }
+
+    .subhead:first-of-type { margin-top: 0.5rem; }
+
+    .size-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.85rem;
+      font-size: 0.85rem;
+    }
+
+    .size-table th,
+    .size-table td {
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .size-table th {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--stone);
+      font-weight: 500;
+    }
+
+    .size-table td:first-child {
+      color: var(--foam);
+      font-weight: 500;
+    }
+
+    .key-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      margin: 0.35rem 0 0.15rem;
+    }
+
+    kbd {
+      display: inline-block;
+      min-width: 1.6rem;
+      padding: 0.2rem 0.45rem;
+      border: 1px solid var(--line);
+      background: rgba(11, 68, 82, 0.65);
+      color: var(--foam);
+      font-family: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
+      font-size: 0.75rem;
+      text-align: center;
+      border-radius: 0.25rem;
+    }
+
+    .control-list {
+      list-style: none;
+      display: grid;
+      gap: 1rem;
+      margin: 0;
+    }
+
+    .control-list li {
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .control-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .control-list strong.label {
+      display: block;
+      color: var(--foam);
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .hud-readout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--line);
+      background: rgba(4, 30, 36, 0.45);
+      font-size: 0.82rem;
+      color: var(--mist);
+    }
+
+    .hud-readout b {
+      color: var(--foam);
+      font-weight: 500;
+    }
+
+    .current-grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    @media (min-width: 700px) {
+      .current-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1100px) {
+      .current-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .current-grid figure {
+      margin: 0;
+    }
+
+    .current-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--line);
+    }
+
+    .current-grid figcaption {
+      margin-top: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--stone);
+    }
+
+    .current-grid figcaption strong {
+      display: block;
+      color: var(--foam);
+      font-weight: 500;
+      font-size: 0.85rem;
+      margin-bottom: 0.15rem;
+    }
   </style>
 </head>
 <body>
@@ -892,7 +1139,16 @@
         <li><a href="#premise">01 Premise</a></li>
         <li><a href="#stages">02 Life stages</a></li>
         <li><a href="#levels">03 Levels</a></li>
-        <li><a href="#feeding">04 Diet &amp; stress</a></li>
+        <li><a href="#mechanics">04 Mechanics</a></li>
+        <li class="sub"><a href="#mech-camera">Camera</a></li>
+        <li class="sub"><a href="#mech-currents">Currents</a></li>
+        <li class="sub"><a href="#mech-temperature">Temperature</a></li>
+        <li class="sub"><a href="#mech-stats">Fish stats</a></li>
+        <li class="sub"><a href="#mech-size">Size &amp; weight</a></li>
+        <li class="sub"><a href="#mech-stage1">Stage 1 larva</a></li>
+        <li><a href="#controls">05 Controls</a></li>
+        <li><a href="#pollution">06 Pollution</a></li>
+        <li><a href="#feeding">07 Diet &amp; stress</a></li>
         <li class="sub"><a href="#diet-alevin">Alevin</a></li>
         <li class="sub"><a href="#diet-fry">Fry</a></li>
         <li class="sub"><a href="#diet-parr">Parr</a></li>
@@ -900,10 +1156,10 @@
         <li class="sub"><a href="#diet-grilse">Grilse</a></li>
         <li class="sub"><a href="#diet-adult">Adult</a></li>
         <li class="sub"><a href="#diet-spawner">Spawner</a></li>
-        <li><a href="#npcs">05 Predators &amp; NPCs</a></li>
-        <li><a href="#loop">06 Core loop</a></li>
-        <li><a href="#species">07 Species</a></li>
-        <li><a href="#next">08 Next decisions</a></li>
+        <li><a href="#npcs">08 Predators &amp; NPCs</a></li>
+        <li><a href="#loop">09 Core loop</a></li>
+        <li><a href="#species">10 Species</a></li>
+        <li><a href="#next">11 Next decisions</a></li>
       </ul>
     </div>
   </nav>
@@ -917,7 +1173,7 @@
       <p class="hero-lead">A life-cycle adventure game shaped by growth, hunger, and the river that made you.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#purpose">Read the concept</a>
-        <a class="btn btn-ghost" href="#feeding">Read diet systems</a>
+        <a class="btn btn-ghost" href="#mechanics">Read mechanics</a>
       </div>
     </div>
   </header>
@@ -1139,7 +1395,8 @@
       <h2>World &amp; levels</h2>
       <p class="section-lead">
         Levels follow the water’s logic: spring river out, estuary crossing, ocean seasons,
-        then the climb home. Each biome gates which stage can thrive there.
+        then the climb home. Each life stage contains <strong style="color: var(--foam); font-weight: 500;">2–3 playable levels</strong>
+        (values in cfg). Biomes gate which stage can thrive there.
       </p>
       <div class="level-path">
         <div class="level">
@@ -1185,8 +1442,392 @@
       </div>
     </section>
 
-    <section id="feeding">
+    <section id="mechanics">
       <p class="chapter-label">Chapter 04</p>
+      <h2>Game mechanics</h2>
+      <p class="section-lead">
+        How the river reads, how the fish moves, and how each stage’s levels are scored.
+        Tunable numbers live in cfg files so timers, day length, and HUD colors can be reparametered without code changes.
+      </p>
+
+      <h3 class="subhead" id="mech-camera">Camera &amp; river view</h3>
+      <div class="mech-grid two">
+        <article class="mech-card">
+          <h3>General river camera</h3>
+          <p>
+            Top-down with a <strong style="color: var(--foam); font-weight: 500;">~45° tilt</strong>,
+            aimed <strong style="color: var(--foam); font-weight: 500;">further up the river</strong>
+            (player near the bottom of the frame, corridor vanishing ahead). Ahead you see the
+            <em>river surface</em> stretching upstream; below the midline you see the
+            <em>underwater section</em> of that same reach — predators, lies, and current lanes in one view.
+          </p>
+          <ul>
+            <li>Look-ahead upriver: next riffle, pool, and hazard stay readable before you arrive</li>
+            <li>Surface band: insects, bird shadows, whitewater foam</li>
+            <li>Underwater band: fish, bed structure, cool vs warm pockets</li>
+            <li>Stage-specific framing can tighten (larva) or open (ocean) later</li>
+          </ul>
+        </article>
+        <article class="mech-card">
+          <h3>Camera draft</h3>
+          <p>Player low in frame; corridor runs upriver; surface above / underwater below.</p>
+          <div class="draft-gallery" style="grid-template-columns: 1fr; margin-top: 0.75rem;">
+            <figure>
+              <img src="meshy_refs/gameplay-camera.jpg" alt="Gameplay camera position draft looking upriver" loading="lazy" />
+              <figcaption>45° upriver look-ahead with split surface / underwater bands</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subhead" id="mech-currents">Currents &amp; water color</h3>
+      <p style="color: var(--muted); max-width: 42rem; margin-bottom: 0.75rem;">
+        Current strength is a discrete ladder (cfg). Faster water stays cooler, hides birds better in chop,
+        and makes surface insects rare / hard to take. Still water heats in sun and feeds easier on the film.
+        Under water, both fast and slow lanes remain swimmable.
+      </p>
+      <div class="current-grid">
+        <figure>
+          <img src="meshy_refs/current-brutal.jpg" alt="Brutal current draft" loading="lazy" />
+          <figcaption><strong>Brutal</strong> Extreme whitewater — max Power demand, max bird cover, almost no surface insects</figcaption>
+        </figure>
+        <figure>
+          <img src="meshy_refs/current-very-fast.jpg" alt="Very fast current draft" loading="lazy" />
+          <figcaption><strong>Very fast</strong> Dense foam / racing lanes — heavy stamina if underpowered</figcaption>
+        </figure>
+        <figure>
+          <img src="meshy_refs/current-fast.jpg" alt="Fast current draft" loading="lazy" />
+          <figcaption><strong>Fast</strong> Clear whitewater patches — cool water, hard surface takes</figcaption>
+        </figure>
+        <figure>
+          <img src="meshy_refs/current-average.jpg" alt="Average current draft" loading="lazy" />
+          <figcaption><strong>Average</strong> Moderate texture — trade-off zone for travel and feeding</figcaption>
+        </figure>
+        <figure>
+          <img src="meshy_refs/current-slow.jpg" alt="Slow current draft" loading="lazy" />
+          <figcaption><strong>Slow</strong> Soft ripples — easier insects, less bird cover</figcaption>
+        </figure>
+        <figure>
+          <img src="meshy_refs/current-still.jpg" alt="No movement still water draft" loading="lazy" />
+          <figcaption><strong>No movement</strong> Mirror pool — heats fastest in sun; best surface insects; exposed to birds</figcaption>
+        </figure>
+      </div>
+      <div class="mech-grid two" style="margin-top: 1.5rem;">
+        <article class="mech-card">
+          <h3>Water color language</h3>
+          <ul>
+            <li>Cool current — deeper blues / teals</li>
+            <li>Warm still / shallow (day, high sun) — amber → critical <strong style="color: #e05555; font-weight: 500;">red</strong> warning</li>
+            <li>Whitewater — bright foam over dark water</li>
+            <li>Night — cool silver / moonlit; no solar heating</li>
+            <li>Pollution — dark / murkier wash (see Pollution chapter)</li>
+          </ul>
+        </article>
+        <article class="mech-card">
+          <h3>Example cfg (current ladder)</h3>
+          <div class="cfg-block">[current.tiers]
+brutal     = 5
+very_fast  = 4
+fast       = 3
+average    = 2
+slow       = 1
+none       = 0
+
+[current.fx]
+whitewater_from_tier = 3
+; tiers 3+ show foam; 5 = brutal sheet</div>
+        </article>
+      </div>
+
+      <h3 class="subhead" id="mech-temperature">Water temperature</h3>
+      <div class="mech-grid two">
+        <article class="mech-card">
+          <h3>Base temp + heating</h3>
+          <ul>
+            <li>Each river has a <strong style="color: var(--foam); font-weight: 500;">base temperature</strong> (cfg).</li>
+            <li><strong style="color: var(--foam); font-weight: 500;">Shallow water heats faster</strong> under sunlight than deep channel water.</li>
+            <li><strong style="color: var(--foam); font-weight: 500;">Spring / headwaters</strong> — cooler baseline; heat is rarely the main threat.</li>
+            <li><strong style="color: var(--foam); font-weight: 500;">Lower stretches</strong> — warmer baseline; still/shallow pockets become dangerous sooner in the day.</li>
+            <li>Only sunlight adds heat; night does not warm water further.</li>
+            <li>Too warm → red warning wash; stress up, oxygen feel worse (ties to diet chapter).</li>
+          </ul>
+          <div class="cfg-block">[river.example]
+base_temp_c          = 8
+lower_stretch_bias_c = +4
+shallow_heat_rate    = 1.6
+deep_heat_rate       = 0.4
+sun_only             = true</div>
+        </article>
+        <article class="mech-card">
+          <h3>Temperature draft</h3>
+          <p>Cool spring blues vs warmer lower amber; shallow banks heat first.</p>
+          <div class="draft-gallery" style="grid-template-columns: 1fr; margin-top: 0.75rem;">
+            <figure>
+              <img src="meshy_refs/gameplay-temperature.jpg" alt="Water temperature gameplay draft" loading="lazy" />
+              <figcaption>Headwater cool → lower stretch warmer; shallow edges glow first</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subhead" id="mech-stats">Fish stats (HUD bars)</h3>
+      <p style="color: var(--muted); max-width: 40rem; margin-bottom: 1rem;">
+        All four values appear as bars on level screens. Length and weight are shown as live readouts while playing.
+        Bar colors and thresholds are cfg-driven.
+      </p>
+      <div class="mech-grid two">
+        <article class="mech-card">
+          <ul>
+            <li><strong style="color: var(--foam); font-weight: 500;">Power</strong> (red) — thrust against current and how high the fish can jump. Also scales stamina capacity.</li>
+            <li><strong style="color: var(--foam); font-weight: 500;">Agility</strong> (blue) — acceleration; higher in smaller fish. Diet can help maintain agility into later stages (parr+). Combined with power for waterfall jumps.</li>
+            <li><strong style="color: var(--foam); font-weight: 500;">Stamina</strong> (green) — spent by movement; recovers while still. Capacity depends on power.</li>
+            <li><strong style="color: var(--foam); font-weight: 500;">Stress</strong> (yellow) — rises on bursts, jumps, and nearby predators; falls while still. High stress slows growth.</li>
+          </ul>
+          <p style="margin-top: 0.85rem;">
+            <strong style="color: var(--foam); font-weight: 500;">Power vs size:</strong>
+            if Power is too low for the fish’s current size/weight, holding
+            <em>current</em> or <em>heavy current</em> continuously drains Stamina
+            (heavier drain in whitewater). Calm water does not apply this penalty.
+          </p>
+          <div class="hud-bars" aria-hidden="true">
+            <div class="hud-bar power"><span>Power</span><div class="track"><div class="fill" style="--w: 55%"></div></div></div>
+            <div class="hud-bar agility"><span>Agility</span><div class="track"><div class="fill" style="--w: 80%"></div></div></div>
+            <div class="hud-bar stamina"><span>Stamina</span><div class="track"><div class="fill" style="--w: 62%"></div></div></div>
+            <div class="hud-bar stress"><span>Stress</span><div class="track"><div class="fill" style="--w: 28%"></div></div></div>
+          </div>
+          <div class="hud-readout" aria-label="Example in-level size readout">
+            <span><b>Length</b> 14.2 cm</span>
+            <span><b>Weight</b> 210 g</span>
+            <span><b>Stage</b> Parr · L2</span>
+          </div>
+        </article>
+        <article class="mech-card">
+          <h3>Example cfg (bars, time, drain)</h3>
+          <div class="cfg-block">[hud.bars]
+power_color   = #E05555
+agility_color = #4D8EF0
+stamina_color = #3DBF7A
+stress_color  = #E8B84A
+
+[time]
+seconds_per_day = 60
+; 1 simulated day = 1 real minute
+
+[power]
+; stamina drain when power &lt; required for size
+underpowered_current_drain       = 0.35
+underpowered_heavy_current_drain = 0.85
+
+[stage.1.larva]
+level_count        = 2
+level_duration_sec = 180
+; 3 minutes = 3 simulated days
+goal               = energy_saved</div>
+        </article>
+      </div>
+
+      <h3 class="subhead" id="mech-size">Size &amp; weight (Atlantic salmon)</h3>
+      <p style="color: var(--muted); max-width: 42rem; margin-bottom: 0.75rem;">
+        <strong style="color: var(--foam); font-weight: 500;">Atlantic salmon</strong> is the first playable species.
+        Species envelope (cfg): <code>length 1–160 cm</code>, <code>weight 10 g–45 kg</code>.
+        In-level HUD always shows current length and weight. Exceeding a stage band or the species max
+        requires <strong style="color: var(--foam); font-weight: 500;">very strong level results</strong>
+        (energy saved, feeding efficiency, low stress) — otherwise growth soft-caps at the band ceiling.
+      </p>
+      <div class="mech-card" style="overflow-x: auto;">
+        <table class="size-table">
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>Length (cfg)</th>
+              <th>Weight (cfg)</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 · Alevin</td>
+              <td>1–3 cm</td>
+              <td>10–25 g</td>
+              <td>Yolk economy; species floor from cfg</td>
+            </tr>
+            <tr>
+              <td>2 · Fry</td>
+              <td>3–7 cm</td>
+              <td>25–80 g</td>
+              <td>First free feeding</td>
+            </tr>
+            <tr>
+              <td>3 · Parr</td>
+              <td>7–15 cm</td>
+              <td>80–350 g</td>
+              <td>River growth years</td>
+            </tr>
+            <tr>
+              <td>4 · Smolt</td>
+              <td>12–25 cm</td>
+              <td>0.20–0.80 kg</td>
+              <td>Seaward prep</td>
+            </tr>
+            <tr>
+              <td>5 · Grilse</td>
+              <td>45–75 cm</td>
+              <td>1.5–5 kg</td>
+              <td>Early return path</td>
+            </tr>
+            <tr>
+              <td>6 · Adult</td>
+              <td>70–120 cm</td>
+              <td>5–20 kg</td>
+              <td>Ocean years</td>
+            </tr>
+            <tr>
+              <td>7 · Spawner</td>
+              <td>80–160 cm</td>
+              <td>8–45 kg</td>
+              <td>Species ceiling 160 cm / 45 kg</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="cfg-block">[species.atlantic_salmon]
+length_min_cm = 1
+length_max_cm = 160
+weight_min_g  = 10
+weight_max_g  = 45000
+; per-stage bands in [stage.*.size] — see table
+; exceed_band_requires = excellent_level_results</div>
+      </div>
+
+      <h3 class="subhead" id="mech-stage1">Stage 1 — larva (alevin)</h3>
+      <div class="mech-grid two">
+        <article class="mech-card">
+          <h3>Play space &amp; goal</h3>
+          <p>
+            Level 1 is a short <strong style="color: var(--foam); font-weight: 500;">upriver corridor</strong>.
+            The camera looks further upstream so you can plan the next lie. Play stays in a
+            <strong style="color: var(--foam); font-weight: 500;">small reachable area</strong>:
+            dodge heavy current, predators, and sun-warmed still water while saving energy.
+          </p>
+          <ul>
+            <li>Facing: always able to <strong style="color: var(--foam); font-weight: 500;">look further up the river</strong> (surface + underwater lanes ahead)</li>
+            <li>Move among near lies only — do not clear the whole map; survive and conserve</li>
+            <li>Timer counts down from <code>180</code> s (cfg) — default <strong style="color: var(--foam); font-weight: 500;">3 minutes</strong></li>
+            <li><code>1 minute = 1 simulated day</code> with bright sun, then night with soft moonlight</li>
+            <li>Only sunlight heats still pockets; night does not add heat</li>
+            <li>Water too warm → red warning wash / hazard</li>
+            <li>When the timer ends, score <strong style="color: var(--foam); font-weight: 500;">energy saved</strong> — that residual feeds growth into the next level</li>
+          </ul>
+        </article>
+        <article class="mech-card">
+          <h3>Day / night level drafts</h3>
+          <p>Level 1 drafts: 45° view looking further upriver — player near the bottom, corridor ahead; surface + underwater split.</p>
+          <div class="draft-gallery">
+            <figure>
+              <img src="meshy_refs/level-draft-day.jpg" alt="Level 1 larva draft — daytime looking upriver" loading="lazy" />
+              <figcaption>Day — look upriver; still pockets heat, whitewater marks cool lanes</figcaption>
+            </figure>
+            <figure>
+              <img src="meshy_refs/level-draft-night.jpg" alt="Level 1 larva draft — night looking upriver" loading="lazy" />
+              <figcaption>Night — same upriver look-ahead; moonlight only, no solar heat</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="controls">
+      <p class="chapter-label">Chapter 05</p>
+      <h2>Control mechanics</h2>
+      <p class="section-lead">
+        Keyboard scheme for river play. Burst and jump spend heavy Stamina and add a little Stress;
+        binding values stay in cfg so pads can mirror the same actions later.
+      </p>
+      <div class="mech-grid two">
+        <article class="mech-card">
+          <ul class="control-list">
+            <li>
+              <strong class="label">Move</strong>
+              <div class="key-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+              Swim on the horizontal plane (forward / strafe / back). Camera still looks further upriver.
+            </li>
+            <li>
+              <strong class="label">Depth</strong>
+              <div class="key-row"><kbd>Shift</kbd> up · <kbd>Ctrl</kbd> down</div>
+              Left Shift rises toward the surface; Left Ctrl sinks. Needed to take surface insects or hug the bed.
+            </li>
+            <li>
+              <strong class="label">Burst</strong>
+              <div class="key-row"><kbd>Space</kbd></div>
+              Short acceleration surge. Costs a lot of Stamina and a bit of Stress.
+            </li>
+            <li>
+              <strong class="label">Jump (max height)</strong>
+              <div class="key-row"><kbd>Space</kbd> + <kbd>Space</kbd> (double-tap)</div>
+              Leave the water for waterfall steps or obstacles. Needs Power + Agility. Heavy Stamina cost, small Stress spike.
+            </li>
+          </ul>
+        </article>
+        <article class="mech-card">
+          <h3>Burst: feed vs flee</h3>
+          <ul>
+            <li><strong style="color: var(--foam); font-weight: 500;">Food ahead and close</strong> — a burst aims the strike and feeds on that source (if in range / facing).</li>
+            <li><strong style="color: var(--foam); font-weight: 500;">Hunting predator detected</strong> — feeding is blocked. The same burst becomes a flee surge only.</li>
+            <li>Predator detection overrides food: you cannot gulp while a hunt is locked on.</li>
+            <li>Underpowered vs size in current still drains Stamina during/after the surge (see Mechanics).</li>
+          </ul>
+          <div class="cfg-block">[controls]
+move           = WASD
+depth_up       = LeftShift
+depth_down     = LeftCtrl
+burst          = Space
+jump           = SpaceDoubleTap
+burst_stamina  = high
+burst_stress   = low
+jump_stamina   = very_high
+jump_stress    = low</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="pollution">
+      <p class="chapter-label">Chapter 06</p>
+      <h2>Gameplay — pollution</h2>
+      <p class="section-lead">
+        Lower stretches of rivers carry pollution as a readable hazard. Unhealthy water darkens
+        so the player can see danger before stats spike.
+      </p>
+      <div class="mech-grid two">
+        <article class="mech-card">
+          <h3>Rules</h3>
+          <ul>
+            <li>Pollution concentrates in <strong style="color: var(--foam); font-weight: 500;">lower river stretches</strong> (cfg zones), not spring headwaters.</li>
+            <li>Water shifts to a <strong style="color: var(--foam); font-weight: 500;">dark / darker</strong> color — murky, dull, low clarity — signalling it is unhealthy for the fish.</li>
+            <li>Effects (cfg): raised Stress, slower Stamina recovery, reduced growth while lingering; extreme bands can damage health over time.</li>
+            <li>Can stack with warmth in lower reaches: warm + polluted still pockets are high-risk lies.</li>
+            <li>Cleaner water upstream stays clearer teal/blue for contrast.</li>
+          </ul>
+          <div class="cfg-block">[pollution]
+lower_stretch_only = true
+color_darken       = 0.55
+stress_per_sec     = 0.12
+stamina_recover_mul = 0.6
+growth_mul         = 0.75</div>
+        </article>
+        <article class="mech-card">
+          <h3>Pollution draft</h3>
+          <p>Dark unhealthy lower reach; cleaner teal hinted further upriver.</p>
+          <div class="draft-gallery" style="grid-template-columns: 1fr; margin-top: 0.75rem;">
+            <figure>
+              <img src="meshy_refs/gameplay-pollution.jpg" alt="Pollution gameplay draft — dark unhealthy lower river" loading="lazy" />
+              <figcaption>Darker wash = polluted / unhealthy; visual warning before HUD spikes</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="feeding">
+      <p class="chapter-label">Chapter 07</p>
       <h2>Diet, oxygen &amp; stress</h2>
       <p class="section-lead">
         What you eat — and whether you eat at all — changes with every stage. Cold, oxygen-rich
@@ -1324,7 +1965,7 @@
               parr can push into slightly broader temperature bands if cover and food are rich.
             </p>
             <p>
-              Larger river predators enter the roster: full trout, bass in slower reaches, and
+              Larger river predators enter the roster: full trout, perch in slower reaches, and
               the first serious risk from anglers working the banks.
             </p>
           </div>
@@ -1345,7 +1986,7 @@
             <div class="fact">
               <h4>Threats</h4>
               <ul>
-                <li>Trout, bass, pike (deeper pools)</li>
+                <li>Trout, perch, pike (deeper pools)</li>
                 <li>Heron, kingfisher</li>
                 <li>Fisherman on the river</li>
               </ul>
@@ -1378,7 +2019,7 @@
               makes the fish easier to spot in clear river mouths.
             </p>
             <p>
-              Tides, salinity wedges, and bird patrols define the danger. Pike and bass work the
+              Tides, salinity wedges, and bird patrols define the danger. Pike and perch work the
               brackish edges; fishing boats begin to appear as the water widens.
             </p>
           </div>
@@ -1399,7 +2040,7 @@
             <div class="fact">
               <h4>Threats</h4>
               <ul>
-                <li>Pike, bass, large trout</li>
+                <li>Pike, perch, large trout</li>
                 <li>Heron on flats; seabirds near the mouth</li>
                 <li>Fishermen &amp; first fishing boats (prey imitations)</li>
               </ul>
@@ -1569,7 +2210,7 @@
     </section>
 
     <section id="npcs">
-      <p class="chapter-label">Chapter 05</p>
+      <p class="chapter-label">Chapter 08</p>
       <h2>Predators &amp; NPCs</h2>
       <p class="section-lead">
         Every named creature is either a threat, a meal, or both depending on your stage and size.
@@ -1713,21 +2354,21 @@
 
         <article class="entity">
           <div class="entity-head">
-            <h4>Bass</h4>
-            <p class="entity-role">Water predator · warmer structure</p>
+            <h4>Perch</h4>
+            <p class="entity-role">Water predator · European river perch</p>
           </div>
-          <p class="entity-desc">Aggressive mid-size hunter favoring warmer woody cover and brackish mouths. Pressures parr and smolt. Edible if the salmon later outclasses it in size and strength.</p>
-          <div class="ref-gallery" aria-label="Bass reference views">
+          <p class="entity-desc">European perch (<em>Perca fluviatilis</em>) — yellow-green flanks with dark vertical bars, red-orange ventral fins. Ambush hunter in slower reaches, weed edges, and brackish mouths. Pressures parr and smolt. Edible if the salmon later outclasses it in size and strength. Not an American bass.</p>
+          <div class="ref-gallery" aria-label="Perch reference views">
           <figure>
-            <img src="meshy_refs/bass_0.png" alt="Bass — front view" loading="lazy" />
+            <img src="meshy_refs/bass_0.png" alt="European perch — front view" loading="lazy" />
             <figcaption>Front</figcaption>
           </figure>
           <figure>
-            <img src="meshy_refs/bass_1.png" alt="Bass — side view" loading="lazy" />
+            <img src="meshy_refs/bass_1.png" alt="European perch — side view" loading="lazy" />
             <figcaption>Side</figcaption>
           </figure>
           <figure>
-            <img src="meshy_refs/bass_2.png" alt="Bass — back view" loading="lazy" />
+            <img src="meshy_refs/bass_2.png" alt="European perch — back view" loading="lazy" />
             <figcaption>Back</figcaption>
           </figure>
           </div>
@@ -1739,8 +2380,8 @@
             <div class="stat"><dt>Aggression</dt><dd>6</dd></div>
             <div class="stat"><dt>Nutrition</dt><dd>12 (if player is bigger)</dd></div>
             <div class="stat"><dt>Stress+</dt><dd>+6 when hunting close</dd></div>
-            <div class="stat"><dt>Habitat</dt><dd>Structure, estuary edge</dd></div>
-            <div class="stat"><dt>Countermeasure</dt><dd>Leave snags; use open current the bass won’t hold</dd></div>
+            <div class="stat"><dt>Habitat</dt><dd>Weed edges, slower reaches, estuary</dd></div>
+            <div class="stat"><dt>Countermeasure</dt><dd>Leave cover; use open current the perch won’t hold</dd></div>
           </dl>
         </article>
 
@@ -2402,7 +3043,7 @@
     </section>
 
     <section id="loop">
-      <p class="chapter-label">Chapter 06</p>
+      <p class="chapter-label">Chapter 09</p>
       <h2>Core loop</h2>
       <p class="section-lead">
         Every session answers three questions: Can you eat safely here? Can you grow enough
@@ -2425,11 +3066,11 @@
     </section>
 
     <section id="species">
-      <p class="chapter-label">Chapter 07</p>
+      <p class="chapter-label">Chapter 10</p>
       <h2>Fish you may become</h2>
       <p class="section-lead">
-        One journey template, several bodies. Salmon is the flagship; trout and kin can vary
-        how long they stay in freshwater, how bold the ocean years are, and what they prefer to eat.
+        <strong style="color: var(--foam); font-weight: 500;">Atlantic salmon</strong> is the first playable species
+        (length 1–160 cm, weight 10 g–45 kg — cfg). Later species share the stage spine with their own size bands and diets.
       </p>
       <p>
         Design intent: shared stage names and level spine, with per-species tuning for growth
@@ -2439,17 +3080,19 @@
     </section>
 
     <section id="next">
-      <p class="chapter-label">Chapter 08</p>
+      <p class="chapter-label">Chapter 11</p>
       <h2>What to decide next</h2>
       <p class="section-lead">
         Open questions to fill before prototypes harden. Capture answers here as the concept matures.
       </p>
       <ul class="open-list">
-        <li data-n="01">Camera &amp; control feel: side-scroll river lanes, top-down pools, or a hybrid that shifts by stage?</li>
-        <li data-n="02">How visible should smoltification and kype be as player-readable metamorphosis, not only lore?</li>
-        <li data-n="03">Is grilse a full alternate ending path, or a branching mid-game choice with weaker spawn rewards?</li>
-        <li data-n="04">How much ecology simulation vs. authored set-pieces in the estuary and waterfall climbs?</li>
-        <li data-n="05">Multiplayer or single life only — and does a successful spawn unlock a descendant run?</li>
+        <li data-n="01">Lock cfg schema for stage timers, heat thresholds, HUD colors, and size bands.</li>
+        <li data-n="02">Exact underpowered Power→Stamina drain curve in current vs heavy current.</li>
+        <li data-n="03">How visible should smoltification and kype be as player-readable metamorphosis, not only lore?</li>
+        <li data-n="04">Is grilse a full alternate ending path, or a branching mid-game choice with weaker spawn rewards?</li>
+        <li data-n="05">Exact energy-saved formula for Stage 1 → Stage 2 growth carry-over.</li>
+        <li data-n="06">Burst feed range / facing cone vs predator-detect radius.</li>
+        <li data-n="07">Multiplayer or single life only — and does a successful spawn unlock a descendant run?</li>
       </ul>
     </section>
   </main>

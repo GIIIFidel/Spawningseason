@@ -23,9 +23,10 @@
     "small-trout": "01a24bbd-59db-77a6-8b00-12bc7e1ac805",
     "trout": "01a24bbd-5ca8-7564-b4d0-432edf5c8aa4",
     "pike": "01a24bbd-5f9a-7541-825f-a63ec1434768",
-    "bass": "01a24bbd-6297-7725-a7cc-e822d97268d7",
-    "kingfisher": "01a24bbd-6602-73f2-af9a-eb442fdc8ed6",
-    "heron": "01a24bbd-67b9-701b-8f1f-4a1e98c190a2",
+    "bass": "01a24bf6-d204-72d5-abe5-c36633e8aa7f",
+    "perch": "01a24bf6-d204-72d5-abe5-c36633e8aa7f",
+    "kingfisher": "01a24bf5-16a5-774f-acb7-18fc1d6c7b02",
+    "heron": "01a24bf5-1424-70d4-acf0-c9f3c5dc111e",
     "bear": "01a24be3-03b9-7478-9821-1a0af0fb41bc",
     "dragonfly-larva": "01a24bbd-6d92-71ae-ad97-0b0459f4bbae",
     "halibut": "01a24be8-31ec-7496-a562-f1d7a1d73d2c",
@@ -109,7 +110,25 @@
         "pending/caddis_2_20261206_161245.png"
       ],
       "note": "Replaced by insect-only floating adult (no twig/branch/leaf/perch)."
+    },
+    "heron-with-pedestal": {
+      "task_id": "01a24bbd-67b9-701b-8f1f-4a1e98c190a2",
+      "files": [
+        "pending/heron_0_*.png",
+        "pending/heron_1_*.png",
+        "pending/heron_2_*.png"
+      ],
+      "note": "Replaced by bird-only floating heron (no circular sand pedestal/ground disc)."
+    },
+    "kingfisher-with-branch": {
+      "task_id": "01a24bbd-6602-73f2-af9a-eb442fdc8ed6",
+      "files": [
+        "pending/kingfisher_0_*.png",
+        "pending/kingfisher_1_*.png",
+        "pending/kingfisher_2_*.png"
+      ],
+      "note": "Replaced by bird-only floating kingfisher (no perch branch)."
     }
   },
-  "notes": "Life-stage multi-views added (alevin→spawner). Plankton is swarm+copepod. Small insects (surface) remade as mosquito-like fly multi-view. Halibut redrawn isolated (no platform/ground) with flatfish anatomy + mottled dorsal + pale blind Bottom view. Bear remade empty-paw (no fish). Adult mayfly + caddis redrawn insect-only (no perch/props); larvae unchanged. Net pending remake. Fishing boat pending. Fisherman skipped."
+  "notes": "Life-stage multi-views added (alevin→spawner). Plankton is swarm+copepod. Small insects (surface) remade as mosquito-like fly multi-view. Halibut redrawn isolated (no platform/ground) with flatfish anatomy + mottled dorsal + pale blind Bottom view. Bear remade empty-paw (no fish). Adult mayfly + caddis redrawn insect-only (no perch/props); larvae unchanged. Heron + kingfisher redrawn bird-only (no pedestal/branch). Bass refs remade as European perch (Perca fluviatilis); entity renamed Perch. Net pending remake. Fishing boat pending. Fisherman skipped."
 }
