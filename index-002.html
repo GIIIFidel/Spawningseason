@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spawning Season — Game Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --deep: #062a33;
+      --river: #0b4452;
+      --teal: #1a6b78;
+      --foam: #d7f0ea;
+      --mist: #9ec9c0;
+      --stone: #6b7c7a;
+      --sand: #c4a882;
+      --salmon: #d96b4c;
+      --yolk: #e8b84a;
+      --ink: #e8f4f1;
+      --muted: #a8c5bf;
+      --line: rgba(215, 240, 234, 0.14);
+      --glow: rgba(232, 184, 74, 0.35);
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "Sora", system-ui, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--deep);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    code {
+      font-family: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
+      font-size: 0.88em;
+      color: var(--yolk);
+      background: rgba(11, 68, 82, 0.55);
+      padding: 0.12em 0.4em;
+    }
+
+    /* Atmospheric background */
+    .water-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 10%, rgba(26, 107, 120, 0.45), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 85% 30%, rgba(217, 107, 76, 0.12), transparent 50%),
+        radial-gradient(ellipse 70% 60% at 50% 100%, rgba(11, 68, 82, 0.9), transparent 60%),
+        linear-gradient(180deg, #041e24 0%, var(--deep) 40%, #08343e 100%);
+    }
+
+    .caustics {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.18;
+      background-image:
+        repeating-linear-gradient(
+          115deg,
+          transparent 0,
+          transparent 18px,
+          rgba(215, 240, 234, 0.04) 18px,
+          rgba(215, 240, 234, 0.04) 20px
+        ),
+        repeating-linear-gradient(
+          -25deg,
+          transparent 0,
+          transparent 40px,
+          rgba(158, 201, 192, 0.05) 40px,
+          rgba(158, 201, 192, 0.05) 42px
+        );
+      animation: drift 28s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes drift {
+      from { transform: translateX(0) translateY(0); }
+      to { transform: translateX(-40px) translateY(20px); }
+    }
+
+    /* Nav */
+    .nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem clamp(1.25rem, 4vw, 3rem);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mist);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav a:hover { color: var(--foam); }
+
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      align-content: end;
+      padding: clamp(5rem, 12vh, 8rem) clamp(1.25rem, 4vw, 3rem) clamp(3rem, 8vh, 5rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        linear-gradient(180deg, transparent 35%, rgba(6, 42, 51, 0.55) 70%, var(--deep) 100%),
+        radial-gradient(ellipse 90% 70% at 70% 40%, rgba(26, 107, 120, 0.35), transparent 65%);
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      width: 140%;
+      height: 55%;
+      left: -20%;
+      bottom: 8%;
+      background:
+        radial-gradient(ellipse 40% 80% at 30% 50%, rgba(158, 201, 192, 0.15), transparent 70%),
+        radial-gradient(ellipse 50% 90% at 65% 60%, rgba(11, 68, 82, 0.6), transparent 70%);
+      animation: current 12s var(--ease) infinite alternate;
+    }
+
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      width: min(42vw, 380px);
+      height: min(18vw, 140px);
+      right: 12%;
+      top: 32%;
+      border-radius: 50% 50% 45% 55% / 60% 40% 60% 40%;
+      background:
+        linear-gradient(135deg, rgba(215, 240, 234, 0.55), rgba(217, 107, 76, 0.45) 45%, rgba(196, 168, 130, 0.3));
+      box-shadow:
+        -20px 8px 0 -8px rgba(215, 240, 234, 0.12),
+        40px 0 60px rgba(232, 184, 74, 0.15);
+      transform: rotate(-8deg);
+      animation: swim 7s var(--ease) infinite alternate;
+      opacity: 0.85;
+    }
+
+    @keyframes swim {
+      from { transform: rotate(-8deg) translateX(0) translateY(0); }
+      to { transform: rotate(-4deg) translateX(-28px) translateY(12px); }
+    }
+
+    @keyframes current {
+      from { transform: translateX(0); }
+      to { transform: translateX(3%); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 42rem;
+      animation: rise 1s var(--ease) both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 9vw, 6.5rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--foam);
+      margin-bottom: 1.25rem;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--salmon);
+    }
+
+    .hero h1 {
+      font-family: var(--font-body);
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      font-weight: 500;
+      color: var(--ink);
+      max-width: 28rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-lead {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 26rem;
+      margin-bottom: 2rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.35rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), background 0.25s, color 0.25s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--salmon);
+      color: #1a120e;
+    }
+
+    .btn-primary:hover { background: #e87d5c; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--foam);
+      border: 1px solid var(--line);
+    }
+
+    .btn-ghost:hover { border-color: var(--mist); }
+
+    /* Layout */
+    main {
+      padding: 0 clamp(1.25rem, 4vw, 3rem) 5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    section {
+      padding: clamp(3.5rem, 8vh, 5.5rem) 0;
+      border-top: 1px solid var(--line);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+
+    section.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .chapter-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--yolk);
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--foam);
+      margin-bottom: 1rem;
+      max-width: 18ch;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 38rem;
+      margin-bottom: 2rem;
+      font-size: 1.02rem;
+    }
+
+    p + p { margin-top: 1rem; }
+
+    /* Intro purpose */
+    .purpose-block {
+      display: grid;
+      gap: 1.5rem;
+      max-width: 40rem;
+    }
+
+    .purpose-block p {
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+
+    .purpose-note {
+      padding-left: 1.25rem;
+      border-left: 3px solid var(--teal);
+      color: var(--mist);
+      font-size: 0.95rem;
+    }
+
+    /* Stage timeline */
+    .stages {
+      display: grid;
+      gap: 0;
+      margin-top: 0.5rem;
+    }
+
+    .stage {
+      display: grid;
+      grid-template-columns: 4.5rem 1fr;
+      gap: 1.25rem;
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .stage:last-child { border-bottom: none; }
+
+    .stage-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--teal);
+      line-height: 1;
+      padding-top: 0.15rem;
+    }
+
+    .stage h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--foam);
+      margin-bottom: 0.25rem;
+    }
+
+    .stage-meta {
+      font-size: 0.8rem;
+      color: var(--yolk);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+    }
+
+    .stage p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (min-width: 800px) {
+      .stages {
+        grid-template-columns: 1fr 1fr;
+        gap: 0 2.5rem;
+      }
+      .stage:nth-child(odd) {
+        border-right: 1px solid var(--line);
+        padding-right: 2rem;
+      }
+    }
+
+    /* Level path */
+    .level-path {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 0.5rem;
+    }
+
+    .level {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      align-items: start;
+      padding: 1.1rem 0;
+    }
+
+    .level-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--salmon);
+      margin-top: 0.45rem;
+      box-shadow: 0 0 0 4px rgba(217, 107, 76, 0.2);
+      position: relative;
+    }
+
+    .level:not(:last-child) .level-dot::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 16px;
+      width: 1px;
+      height: calc(100% + 1.1rem);
+      background: var(--line);
+      transform: translateX(-50%);
+    }
+
+    .level h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+      color: var(--foam);
+    }
+
+    .level p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .level-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mist);
+      margin-bottom: 0.35rem;
+    }
+
+    /* Stage diet dossiers */
+    .diet-stack {
+      display: grid;
+      gap: 2.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .diet-stage {
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .diet-stage:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .diet-stage h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      color: var(--foam);
+      margin-bottom: 0.35rem;
+    }
+
+    .diet-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--yolk);
+      margin-bottom: 1rem;
+    }
+
+    .diet-body {
+      max-width: 42rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .diet-body p + p { margin-top: 0.85rem; }
+
+    .fact-row {
+      display: grid;
+      gap: 1rem;
+      margin-top: 0.25rem;
+    }
+
+    @media (min-width: 720px) {
+      .fact-row { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    }
+
+    .fact h4 {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mist);
+      margin-bottom: 0.4rem;
+    }
+
+    .fact p,
+    .fact ul {
+      color: var(--ink);
+      font-size: 0.9rem;
+    }
+
+    .fact ul {
+      list-style: none;
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    .fact li::before {
+      content: "– ";
+      color: var(--salmon);
+    }
+
+    /* Bestiary */
+    .bestiary-intro {
+      max-width: 40rem;
+      margin-bottom: 2rem;
+    }
+
+    .bestiary-group {
+      margin-top: 2.5rem;
+    }
+
+    .bestiary-group h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      color: var(--foam);
+      margin-bottom: 0.35rem;
+    }
+
+    .bestiary-group > p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+      max-width: 36rem;
+    }
+
+    .entity {
+      display: grid;
+      gap: 0.85rem;
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .entity-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1.25rem;
+    }
+
+    .entity-head h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--foam);
+    }
+
+    .entity-role {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--yolk);
+    }
+
+    .entity-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 44rem;
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem 1.25rem;
+    }
+
+    @media (min-width: 700px) {
+      .stat-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .stat {
+      min-width: 0;
+    }
+
+    .stat dt {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 0.15rem;
+    }
+
+    .stat dd {
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      margin: 0 0 1.5rem;
+      font-size: 0.8rem;
+      color: var(--mist);
+    }
+
+    .legend span strong {
+      color: var(--foam);
+      font-weight: 500;
+    }
+
+    /* Pillars */
+    .pillars {
+      display: grid;
+      gap: 2rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (min-width: 720px) {
+      .pillars { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+    }
+
+    .pillar h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--foam);
+      margin-bottom: 0.5rem;
+    }
+
+    .pillar p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Chapter list / next */
+    .open-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .open-list li {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.95rem;
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      gap: 0.75rem;
+    }
+
+    .open-list li::before {
+      content: attr(data-n);
+      color: var(--salmon);
+      font-family: var(--font-display);
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2.5rem clamp(1.25rem, 4vw, 3rem);
+      text-align: center;
+      color: var(--stone);
+      font-size: 0.85rem;
+    }
+
+    footer strong {
+      color: var(--mist);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="water-bg" aria-hidden="true"></div>
+  <div class="caustics" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Page">
+    <span>Concept draft</span>
+    <ul class="nav-links">
+      <li><a href="#purpose">Purpose</a></li>
+      <li><a href="#revisions">Revisions</a></li>
+      <li><a href="#stages">Stages</a></li>
+      <li><a href="#feeding">Diet</a></li>
+      <li><a href="#npcs">NPCs</a></li>
+      <li><a href="#levels">Levels</a></li>
+      <li><a href="#loop">Loop</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-visual" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="brand">Spawning<br /><span>Season</span></p>
+      <h1>Live every mile of a salmon’s life — from gravel to ocean and home again.</h1>
+      <p class="hero-lead">A life-cycle adventure game shaped by growth, hunger, and the river that made you.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#purpose">Read the concept</a>
+        <a class="btn btn-ghost" href="#feeding">Read diet systems</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="purpose">
+      <p class="chapter-label">Introduction</p>
+      <h2>Why this page exists</h2>
+      <div class="purpose-block">
+        <p>
+          This document is a working canvas for <em>Spawning Season</em> — a new game where you
+          hatch as a fish and grow through every stage of existence until you return to spawn.
+          It is not a finished design bible. It is a place to lock the fantasy, map the journey,
+          and decide what the player does at each age before production art and systems begin.
+        </p>
+        <p class="purpose-note">
+          Use the chapters below as a step-by-step build of the idea: premise → biology →
+          world levels → diet, oxygen &amp; stress per stage → predators / prey NPCs →
+          core loop → open design questions.
+        </p>
+      </div>
+    </section>
+
+    <section id="revisions">
+      <p class="chapter-label">Working rule</p>
+      <h2>File revisions</h2>
+      <p class="section-lead">
+        Before any change to this concept page, create a new file. Do not overwrite the previous version.
+      </p>
+      <div class="purpose-block">
+        <p>
+          Each saved state gets a three-digit revision number that counts upward:
+          <strong>001</strong>, then <strong>002</strong>, then <strong>003</strong>, and so on.
+          Name files so the revision is obvious, for example <code>index-001.html</code>,
+          <code>index-002.html</code>, <code>index-003.html</code>.
+        </p>
+        <p class="purpose-note">
+          Workflow: copy the current highest revision into a new file with the next number,
+          then edit only that new file. Keep every older revision on disk so ideas can be
+          compared or restored. <code>index.html</code> may mirror the latest revision for
+          quick opening, but the numbered files are the source of truth.
+        </p>
+      </div>
+    </section>
+
+    <section id="premise">
+      <p class="chapter-label">Chapter 01</p>
+      <h2>The premise</h2>
+      <p class="section-lead">
+        You are not a warrior or a chosen hero. You are an egg that becomes a fish —
+        then larva, fry, parr, smolt, grilse, adult, and finally a spawner fighting upstream.
+      </p>
+      <p>
+        The fantasy is intimate and physical: current against your body, shadow overhead,
+        the taste of the right food at the right age, and the slow change of your form as
+        freshwater turns to salt and back again. Species cousins — salmon, trout, and related
+        migratory fish — can share the same journey rules while differing in pace, diet windows,
+        and how far they roam.
+      </p>
+      <p>
+        Winning is not a scoreboard. Completing a life means surviving long enough to reach
+        the natal gravel with enough strength left to spawn the next generation.
+      </p>
+    </section>
+
+    <section id="stages">
+      <p class="chapter-label">Chapter 02</p>
+      <h2>Life stages</h2>
+      <p class="section-lead">
+        Each stage is a playable chapter of ability, vulnerability, and place. Grilse sits
+        between first ocean return and full adulthood — a shorter sea sojourn that can unlock
+        an earlier home run.
+      </p>
+      <div class="stages">
+        <article class="stage">
+          <div class="stage-num">01</div>
+          <div>
+            <h3>Alevin (Larva)</h3>
+            <p class="stage-meta">Freshwater · gravel bed</p>
+            <p>Newly hatched; remains hidden in the gravel and feeds off its attached yolk sac. Movement is tiny and fragile — survival is about staying buried and using the yolk before it runs out.</p>
+          </div>
+        </article>
+        <article class="stage">
+          <div class="stage-num">02</div>
+          <div>
+            <h3>Fry</h3>
+            <p class="stage-meta">Freshwater</p>
+            <p>The yolk sac is absorbed; the young fish emerges from the gravel, swims freely, and feeds on plankton and small insects. First real steering, first real hunger.</p>
+          </div>
+        </article>
+        <article class="stage">
+          <div class="stage-num">03</div>
+          <div>
+            <h3>Parr</h3>
+            <p class="stage-meta">Freshwater · river / stream</p>
+            <p>Develops dark vertical bars or spots (“parr marks”) for camouflage. Territory, cover, and reading the current become the skill checks of this age.</p>
+          </div>
+        </article>
+        <article class="stage">
+          <div class="stage-num">04</div>
+          <div>
+            <h3>Smolt</h3>
+            <p class="stage-meta">Estuary · transition to sea</p>
+            <p>Loses its parr marks, turns silvery, and undergoes smoltification — physiological change to survive saltwater. The river’s mouth is a filter of predators and timing.</p>
+          </div>
+        </article>
+        <article class="stage">
+          <div class="stage-num">05</div>
+          <div>
+            <h3>Grilse</h3>
+            <p class="stage-meta">Ocean · early return option</p>
+            <p>A young adult after roughly one winter at sea. Smaller than a multi-year adult, but able to attempt an earlier spawning run — a risk/reward fork in the life path.</p>
+          </div>
+        </article>
+        <article class="stage">
+          <div class="stage-num">06</div>
+          <div>
+            <h3>Adult</h3>
+            <p class="stage-meta">Ocean / open sea</p>
+            <p>Spends one to several years at sea, growing rapidly and building fat reserves. Open-water hunting, long migrations, and avoiding the big mouths of the deep.</p>
+          </div>
+        </article>
+        <article class="stage">
+          <div class="stage-num">07</div>
+          <div>
+            <h3>Spawner</h3>
+            <p class="stage-meta">Freshwater · natal river</p>
+            <p>Returns to its birthplace to reproduce, stops feeding, often changes color, and may develop a hooked jaw (kype). Strength spent climbing is strength not spent later.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="levels">
+      <p class="chapter-label">Chapter 03</p>
+      <h2>World &amp; levels</h2>
+      <p class="section-lead">
+        Levels follow the water’s logic: spring river out, estuary crossing, ocean seasons,
+        then the climb home. Each biome gates which stage can thrive there.
+      </p>
+      <div class="level-path">
+        <div class="level">
+          <div class="level-dot" aria-hidden="true"></div>
+          <div>
+            <p class="level-tag">Level 1</p>
+            <h3>Spring gravel &amp; headwaters</h3>
+            <p>Cold, clear, shallow. Alevin and early fry. Threats are silt, drought pockets, and anything that digs. Goal: emerge with enough energy to hold a first lie.</p>
+          </div>
+        </div>
+        <div class="level">
+          <div class="level-dot" aria-hidden="true"></div>
+          <div>
+            <p class="level-tag">Level 2</p>
+            <h3>Forest river &amp; stream runs</h3>
+            <p>Parr country — pools, riffles, undercut banks. Learn camouflage, short bursts against current, and when to share a feeding lane versus flee upstream.</p>
+          </div>
+        </div>
+        <div class="level">
+          <div class="level-dot" aria-hidden="true"></div>
+          <div>
+            <p class="level-tag">Level 3</p>
+            <h3>Lower river to estuary</h3>
+            <p>Smoltification window. Salinity shifts, bird shadows, nets of human activity. Timing the tide becomes a mechanic, not flavor text.</p>
+          </div>
+        </div>
+        <div class="level">
+          <div class="level-dot" aria-hidden="true"></div>
+          <div>
+            <p class="level-tag">Level 4</p>
+            <h3>Coastal shelf &amp; open ocean</h3>
+            <p>Grilse and adult years. Wide spaces, rich schools, scarce cover. Growth is fast if you feed well; one wrong silhouette ends a long voyage.</p>
+          </div>
+        </div>
+        <div class="level">
+          <div class="level-dot" aria-hidden="true"></div>
+          <div>
+            <p class="level-tag">Level 5</p>
+            <h3>Homeward river — the climb</h3>
+            <p>Spawner run: falls, weirs, warm stretches, exhaustion. Feeding largely stops. The map is the same river rewritten by urgency and declining strength.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="feeding">
+      <p class="chapter-label">Chapter 04</p>
+      <h2>Diet, oxygen &amp; stress</h2>
+      <p class="section-lead">
+        What you eat — and whether you eat at all — changes with every stage. Cold, oxygen-rich
+        water is a survival resource early on. Warm pockets burn energy, cut dissolved oxygen,
+        and raise stress until the fish must flee or die.
+      </p>
+
+      <div class="diet-stack">
+        <article class="diet-stage" id="diet-alevin">
+          <h3>1. Alevin (Larva)</h3>
+          <p class="diet-kicker">Gravel bed · no hunting · yolk economy</p>
+          <div class="diet-body">
+            <p>
+              The alevin needs no direct food. Its entire budget is the attached yolk sac —
+              a finite household of energy that must last until the body is ready to leave the gravel.
+              Every wriggle, panic dart, and struggle against warm water spends that sac faster.
+            </p>
+            <p>
+              The larva’s job is to gather as much oxygen as it can without burning the sac.
+              It seeks the coldest workable water: cold holds more dissolved oxygen and slows metabolism.
+              Warm water lowers oxygen, accelerates yolk burn, and spikes stress.
+            </p>
+          </div>
+          <div class="fact-row">
+            <div class="fact">
+              <h4>Diet</h4>
+              <p>None. Yolk sac only. Goal: conserve, do not forage.</p>
+            </div>
+            <div class="fact">
+              <h4>Habitat pressure</h4>
+              <p>Stay buried in cold, oxygen-rich gravel. Avoid warm shallows and stagnant pockets.</p>
+            </div>
+            <div class="fact">
+              <h4>Threats</h4>
+              <ul>
+                <li>Small trout probing the bed</li>
+                <li>Kingfisher &amp; heron shadows / strikes</li>
+                <li>Dragonfly larva under water</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="diet-stage" id="diet-fry">
+          <h3>2. Fry (Brütling)</h3>
+          <p class="diet-kicker">Free swimming · first hunger · shared trout water</p>
+          <div class="diet-body">
+            <p>
+              Far more agile than the alevin, but suddenly empty: the yolk sac is absorbed.
+              The fry must start eating to gather energy. It still hunts oxygen-rich, cooler water —
+              the same habitat used by small trout and trout, which now hunt fry from time to time.
+            </p>
+            <p>
+              Feeding means short rises to the film and soft strikes on tiny prey. Every meal in the open
+              is a trade against being seen by birds and larger fish.
+            </p>
+          </div>
+          <div class="fact-row">
+            <div class="fact">
+              <h4>Diet</h4>
+              <ul>
+                <li>Mosquito larva</li>
+                <li>Plankton</li>
+                <li>Small insects on the water surface</li>
+              </ul>
+            </div>
+            <div class="fact">
+              <h4>Habitat pressure</h4>
+              <p>Cold, oxygenated riffles and margins. Warm pools raise stress and draw trout attention.</p>
+            </div>
+            <div class="fact">
+              <h4>Threats</h4>
+              <ul>
+                <li>Small trout &amp; trout (same water)</li>
+                <li>Kingfisher, heron</li>
+                <li>Dragonfly larva</li>
+                <li>River fisherman (hooks / disturbance)</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="diet-stage" id="diet-parr">
+          <h3>3. Parr</h3>
+          <p class="diet-kicker">River territory · insect diet · camouflage marks</p>
+          <div class="diet-body">
+            <p>
+              Parr marks let the fish hold a lie in the current and wait for drift food.
+              Energy comes from aquatic insects and crustaceans. Oxygen still matters, but the
+              parr can push into slightly broader temperature bands if cover and food are rich.
+            </p>
+            <p>
+              Larger river predators enter the roster: full trout, bass in slower reaches, and
+              the first serious risk from anglers working the banks.
+            </p>
+          </div>
+          <div class="fact-row">
+            <div class="fact">
+              <h4>Diet</h4>
+              <ul>
+                <li>Mayfly larva &amp; mayfly</li>
+                <li>Caddis larva &amp; caddis</li>
+                <li>Gammarus</li>
+                <li>Mosquito larva, small insects, occasional leech</li>
+              </ul>
+            </div>
+            <div class="fact">
+              <h4>Habitat pressure</h4>
+              <p>Defend or share feeding stations in cool runs. Leave warm, low-oxygen flats.</p>
+            </div>
+            <div class="fact">
+              <h4>Threats</h4>
+              <ul>
+                <li>Trout, bass, pike (deeper pools)</li>
+                <li>Heron, kingfisher</li>
+                <li>Fisherman on the river</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="diet-stage" id="diet-smolt">
+          <h3>4. Smolt</h3>
+          <p class="diet-kicker">Estuary · silvering · salt readiness</p>
+          <div class="diet-body">
+            <p>
+              Smoltification costs energy. The fish must eat richer estuary prey while its body
+              retools for saltwater. Parr marks fade; the silver flash that helps at sea also
+              makes the fish easier to spot in clear river mouths.
+            </p>
+            <p>
+              Tides, salinity wedges, and bird patrols define the danger. Pike and bass work the
+              brackish edges; fishing boats begin to appear as the water widens.
+            </p>
+          </div>
+          <div class="fact-row">
+            <div class="fact">
+              <h4>Diet</h4>
+              <ul>
+                <li>Gammarus &amp; estuary crustaceans</li>
+                <li>Insect larvae washing out</li>
+                <li>Small fish fry, denser plankton blooms</li>
+              </ul>
+            </div>
+            <div class="fact">
+              <h4>Habitat pressure</h4>
+              <p>Time tide gates. Avoid stagnant warm backwaters during physiological stress.</p>
+            </div>
+            <div class="fact">
+              <h4>Threats</h4>
+              <ul>
+                <li>Pike, bass, large trout</li>
+                <li>Heron on flats; seabirds near the mouth</li>
+                <li>Fishermen &amp; first fishing boats</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="diet-stage" id="diet-grilse">
+          <h3>5. Grilse</h3>
+          <p class="diet-kicker">Early sea year · fat under time pressure</p>
+          <div class="diet-body">
+            <p>
+              After roughly one winter at sea, the grilse is a young adult: still building mass,
+              already able to turn for home. Diet shifts hard to marine forage. Every successful
+              hunt banks fat for a possible early spawn run that will allow almost no feeding later.
+            </p>
+          </div>
+          <div class="fact-row">
+            <div class="fact">
+              <h4>Diet</h4>
+              <ul>
+                <li>Small forage fish</li>
+                <li>Larger crustaceans / marine plankton swarms</li>
+                <li>Occasional squid or similar soft prey</li>
+              </ul>
+            </div>
+            <div class="fact">
+              <h4>Habitat pressure</h4>
+              <p>Follow cold, productive currents. Warm surface lenses raise stress and empty schools.</p>
+            </div>
+            <div class="fact">
+              <h4>Threats</h4>
+              <ul>
+                <li>Larger marine predators (design placeholders)</li>
+                <li>Fishing boats &amp; nets</li>
+                <li>Exhaustion if returning too lean</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="diet-stage" id="diet-adult">
+          <h3>6. Adult</h3>
+          <p class="diet-kicker">Open sea · rapid growth · reserve building</p>
+          <div class="diet-body">
+            <p>
+              One to several years at sea. The adult’s diet is about surplus: eat beyond daily
+              cost so the future spawner can climb a river without feeding. Hunting range is wide;
+              cover is scarce; boats are a constant silhouette threat.
+            </p>
+          </div>
+          <div class="fact-row">
+            <div class="fact">
+              <h4>Diet</h4>
+              <ul>
+                <li>Forage fish schools</li>
+                <li>Squid and larger crustaceans</li>
+                <li>High-fat marine prey preferred for reserve gain</li>
+              </ul>
+            </div>
+            <div class="fact">
+              <h4>Habitat pressure</h4>
+              <p>Track prey density and temperature bands that keep metabolism efficient.</p>
+            </div>
+            <div class="fact">
+              <h4>Threats</h4>
+              <ul>
+                <li>Apex marine hunters</li>
+                <li>Fishing boats, longlines, nets</li>
+                <li>Starvation years if schools fail</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="diet-stage" id="diet-spawner">
+          <h3>7. Spawner</h3>
+          <p class="diet-kicker">Natal river · fasting climb · spend the bank</p>
+          <div class="diet-body">
+            <p>
+              The spawner largely stops feeding. Stored ocean fat becomes the only fuel for
+              leaps, holds against current, color change, kype, and spawning itself. Warm,
+              low-oxygen stretches are deadly because there is no meal waiting to refill the tank.
+            </p>
+            <p>
+              Old river enemies return — herons, anglers, pike in deep holes — but the true
+              antagonist is depletion. Arrive empty and the life ends before the redd is cut.
+            </p>
+          </div>
+          <div class="fact-row">
+            <div class="fact">
+              <h4>Diet</h4>
+              <p>None / negligible. Play is reserve management, not foraging.</p>
+            </div>
+            <div class="fact">
+              <h4>Habitat pressure</h4>
+              <p>Prefer cool oxygenated runs on the climb. Bypass warm weirs when possible.</p>
+            </div>
+            <div class="fact">
+              <h4>Threats</h4>
+              <ul>
+                <li>Fisherman &amp; river obstacles</li>
+                <li>Heron, pike in pools</li>
+                <li>Exhaustion, heat, low oxygen</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="npcs">
+      <p class="chapter-label">Chapter 05</p>
+      <h2>Predators &amp; NPCs</h2>
+      <p class="section-lead">
+        Every named creature is either a threat, a meal, or both depending on your stage.
+        Stats below are concept baselines for balancing encounters and food value.
+      </p>
+
+      <div class="legend">
+        <span><strong>Threat</strong> 0–10 vs. vulnerable stages</span>
+        <span><strong>Nutrition</strong> energy restored if eaten (0 = not prey)</span>
+        <span><strong>Stress</strong> how hard the encounter spikes player stress</span>
+      </div>
+
+      <div class="bestiary-group">
+        <h3>River &amp; air predators</h3>
+        <p>Hunters that end early lives or pressure the climb home.</p>
+
+        <article class="entity">
+          <div class="entity-head">
+            <h4>Small trout</h4>
+            <p class="entity-role">Predator · early freshwater</p>
+          </div>
+          <p class="entity-desc">Juvenile trout sharing gravel margins and fry water. Opportunistic; investigates movement in the bed and chases exposed Brütlinge.</p>
+          <dl class="stat-strip">
+            <div class="stat"><dt>Size / speed</dt><dd>S · 5</dd></div>
+            <div class="stat"><dt>Threat</dt><dd>6 vs alevin / fry</dd></div>
+            <div class="stat"><dt>Nutrition</dt><dd>0 (not player food early)</dd></div>
+            <div class="stat"><dt>Stress / habitat</dt><dd>4 · cold streams</dd></div>
+          </dl>
+        </article>
+
+        <article class="entity">
+          <div class="entity-head">
+            <h4>Trout</h4>
+            <p class="entity-role">Predator · river resident</p>
+          </div>
+          <p class="entity-desc">Full-grown trout holding pools and runs. Hunts fry and parr; competes for insect drift. Same oxygen-rich habitat the young salmon needs.</p>
+          <dl class="stat-strip">
+            <div class="stat"><dt>Size / speed</dt><dd>M · 6</dd></div>
+            <div class="stat"><dt>Threat</dt><dd>7 vs fry / parr</dd></div>
+            <div class="stat"><dt>Nutrition</dt><dd>0</dd></div>
+            <div class="stat"><dt>Stress / habitat</dt><dd>5 · river pools &amp; runs</dd></div>
+          </dl>
+        </article>
+
+        <article class="entity">
+          <div class="entity-head">
+            <h4>Pike</h4>
+            <p class="entity-role">Ambush predator · deep / weedy water</p>
+          </div>
+          <p class="entity-desc">Lie-in-wait striker in slower, deeper water. Extreme burst speed from cover. Dangerous from late parr through smolt and again to tired spawners.</p>
+          <dl class="stat-strip">
+            <div class="stat"><dt>Size / speed</dt><dd>L · 8 burst</dd></div>
+            <div class="stat"><dt>Threat</dt><dd>9 vs parr–smolt / spawner</dd></div>
+            <div class="stat"><dt>Nutrition</dt><dd>0</dd></div>
+            <div class="stat"><dt>Stress / habitat</dt><dd>8 · weed beds, deep holes</dd></div>
+          </dl>
+        </article>
+
+        <article class="entity">
+          <div class="entity-head">
+            <h4>Bass</h4>
+            <p class="entity-role">Predator · warmer reaches / estuary edge</p>
+          </div>
+          <p class="entity-desc">Aggressive mid-size hunter favoring slightly warmer structure. Pressures parr and smolt near woody cover and brackish mouths.</p>
+          <dl class="stat-strip">
+            <div class="stat"><dt>Size / speed</dt><dd>M · 6</dd></div>
+            <div class="stat"><dt>Threat</dt><dd>7 vs parr / smolt</dd></div>
+            <div class="stat"><dt>Nutrition</dt><dd>0</dd></div>
+            <div class="stat"><dt>Stress / habitat</dt><dd>6 · structure, estuary</dd></div>
+          </dl>
+        </article>
+
+        <article class="entity">
+          <div class="entity-head">
+            <h4>Kingfisher</h4>
+            <p class="entity-role">Aerial strike · shallow water</p>
+          </div>
+          <p class="entity-desc">Small diving bird. Reads shimmer and motion in clear shallows. Lethal to alevin near the surface and to fry that rise for insects.</p>
+          <dl class="stat-strip">
+            <div class="stat"><dt>Size / speed</dt><dd>S · dive 9</dd></div>
+            <div class="stat"><dt>Threat</dt><dd>8 vs alevin / fry</dd></div>
+            <div class="stat"><dt>Nutrition</dt><dd>0</dd></div>
+            <div class="stat"><dt>Stress / habitat</dt><dd>7 · clear shallows, banks</dd></div>
+          </dl>
+        </article>
+
+        <article class="entity">
+          <div class="entity-head">
+            <h4>Heron</h4>
+            <p class="entity-role">Wading ambush · margins</p>
+          </div>
+          <p class="entity-desc">Patient spear hunter along edges and flats. Shadow alone can force fish into worse water. Threatens fry through spawner in skinny runs.</p>
+          <dl class="stat-strip">
+            <div class="stat"><dt>Size / speed</dt><dd>L · strike 7</dd></div>
+            <div class="stat"><dt>Threat</dt><dd>8 vs fry–parr / tired spawner</dd></div>
+            <div class="stat"><dt>Nutrition</dt><dd>0</dd></div>
+            <div class="stat"><dt>Stress / habitat</dt><dd>7 · banks, estuary flats</dd></div>
+          </dl>
+        </article>
+
+        <article class="entity">
+          <div class="entity-head">
+            <h4>Dragonfly larva</h4>
+            <p class="entity-role">Aquatic micro-predator · gravel &amp; weeds</p>
+          </div>
+          <p class="entity-desc">Underwater ambush insect. Extends a mask-jaw at tiny fish still in or just above the gravel. Primary invertebrate threat to alevin and early fry.</p>
+          <dl class="stat-strip">
+            <div class="stat"><dt>Size / speed</dt><dd>XS · lunge 4</dd></div>
+            <div class="stat"><dt>Threat</dt><dd>5 vs alevin / early fry</dd></div>
+            <div class="stat"><dt>Nutrition</dt><dd>2 if a larger fry/parr eats one</dd></div>
+            <div class="stat"><dt>Stress / habitat</dt><dd>4 · gravel, weed stems</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <div class="bestiary-group">
+        <h3>Prey &amp; forage</h3>
+        <p>Nutrition values are relative energy units for balancing growth curves.</p>
+
+        <article class="entity">
+          <div class="entity-head">
+            <h4>Plankton</h4>
+            <p class="entity-role">Prey · drift / bloom</p>
+          </div>
+          <p class="entity-desc">Microscopic and near-microscopic food. Safe to sip in place but low return per second — fry staple, still useful in estuary blooms.</p>
+          <dl class="stat-strip">
+            <div class="stat"><dt>Size / speed</dt><dd>XS · passive</dd></div>
+            <div class="stat"><dt>Threat</dt><dd>0</dd></div>
+            <div class="stat"><dt>Nutrition</dt><dd>1</dd></div>
+            <div class="stat"><dt>Best stage</dt><dd>Fry, smolt (blooms)</dd></div>
+          </dl>
+        </article>
+
+        <article class="entity">
+          <div class="entity-head">
+            <h4>Mosquito larva</h4>
+            <p class="entity-role">Prey · still / soft margins</p>
+          </div>
+          <p class="entity-desc">Hanging under the surface film in quieter water. Easy calories for fry, but those same quiet pockets often hold less oxygen and more bird sight-lines.</p>
+          <dl class="stat-strip">
+            <div class="stat"><dt>Size / speed</dt><dd>XS · 2</dd></div>
+            <div class="stat"><dt>Threat</dt><dd>0</dd></div>
+            <div class="stat"><dt>Nutrition</dt><dd>2</dd></div>
+            <div class="stat"><dt>Best stage</dt><dd>Fry, early parr</dd></div>
+          </dl>
+        </article>
+
+        <article class="entity">
+          <div class="entity-head">
+            <h4>Small insects (surface)</h4>
+            <p class="entity-role">Prey · surface film</p>
+          </div>
+          <p class="entity-desc">Fallen terrestrials and tiny emergers on the meniscus. High visibility feeding — good energy, high kingfisher risk.</p>
+          <dl class="stat-strip">
+            <div class="stat"><dt>Size / speed</dt><dd>XS · drift</dd></div>
+            <div class="stat"><dt>Threat</dt><dd>0 (exposure risk)</dd></div>
+            <div class="stat"><dt>Nutrition</dt><dd>2</dd></div>
+            <div class="stat"><dt>Best stage</dt><dd>Fry, parr</dd></div>
+          </dl>
+        </article>
+
+        <article class="entity">
+          <div class="entity-head">
+            <h4>Gammarus</h4>
+            <p class="entity-role">Prey · freshwater shrimp</p>
+          </div>
+          <p class="entity-desc">Scudding crustaceans in weeds and gravel. Protein-dense; teaches parr to work the bottom without leaving cover.</p>
+          <dl class="stat-strip">
+            <div class="stat"><dt>Size / speed</dt><dd>S · 3</dd></div>
+            <div class="stat"><dt>Threat</dt><dd>0</dd></div>
+            <div class="stat"><dt>Nutrition</dt><dd>4</dd></div>
+            <div class="stat"><dt>Best stage</dt><dd>Parr, smolt</dd></div>
+          </dl>
+        </article>
+
+        <article class="entity">
+          <div class="entity-head">
+            <h4>Mayfly larva</h4>
+            <p class="entity-role">Prey · nymph · stones</p>
+          </div>
+          <p class="entity-desc">Clinging or swimming nymphs under rocks. Core parr diet item; collecting them rewards reading the riverbed.</p>
+          <dl class="stat-strip">
+            <div class="stat"><dt>Size / speed</dt><dd>XS–S · 3</dd></div>
+            <div class="stat"><dt>Threat</dt><dd>0</dd></div>
+            <div class="stat"><dt>Nutrition</dt><dd>3</dd></div>
+            <div class="stat"><dt>Best stage</dt><dd>Parr</dd></div>
+          </dl>
+        </article>
+
+        <article class="entity">
+          <div class="entity-head">
+            <h4>Mayfly</h4>
+            <p class="entity-role">Prey · emerger / adult</p>
+          </div>
+          <p class="entity-desc">Hatch events pull fish to the surface in numbers. High nutrition window, shared with trout — competition and bird risk spike together.</p>
+          <dl class="stat-strip">
+            <div class="stat"><dt>Size / speed</dt><dd>S · surface</dd></div>
+            <div class="stat"><dt>Threat</dt><dd>0 (event risk)</dd></div>
+            <div class="stat"><dt>Nutrition</dt><dd>4</dd></div>
+            <div class="stat"><dt>Best stage</dt><dd>Parr</dd></div>
+          </dl>
+        </article>
+
+        <article class="entity">
+          <div class="entity-head">
+            <h4>Caddis larva</h4>
+            <p class="entity-role">Prey · cased / silk</p>
+          </div>
+          <p class="entity-desc">Often armored in gravel cases. Takes a deliberate pick; rewards careful bottom feeding over chase.</p>
+          <dl class="stat-strip">
+            <div class="stat"><dt>Size / speed</dt><dd>S · 1</dd></div>
+            <div class="stat"><dt>Threat</dt><dd>0</dd></div>
+            <div class="stat"><dt>Nutrition</dt><dd>3</dd></div>
+            <div class="stat"><dt>Best stage</dt><dd>Parr</dd></div>
+          </dl>
+        </article>
+
+        <article class="entity">
+          <div class="entity-head">
+            <h4>Caddis</h4>
+            <p class="entity-role">Prey · adult / flutter</p>
+          </div>
+          <p class="entity-desc">Adults skating or falling on the film. Burst surface takes for parr during evening hatches.</p>
+          <dl class="stat-strip">
+            <div class="stat"><dt>Size / speed</dt><dd>S · flutter</dd></div>
+            <div class="stat"><dt>Threat</dt><dd>0</dd></div>
+            <div class="stat"><dt>Nutrition</dt><dd>4</dd></div>
+            <div class="stat"><dt>Best stage</dt><dd>Parr</dd></div>
+          </dl>
+        </article>
+
+        <article class="entity">
+          <div class="entity-head">
+            <h4>Leech</h4>
+            <p class="entity-role">Prey · soft bottom</p>
+          </div>
+          <p class="entity-desc">Slow, meaty invertebrates in softer substrate. Useful energy for late parr; rare and optional, not a staple.</p>
+          <dl class="stat-strip">
+            <div class="stat"><dt>Size / speed</dt><dd>S · 2</dd></div>
+            <div class="stat"><dt>Threat</dt><dd>1 (minor attach annoyance)</dd></div>
+            <div class="stat"><dt>Nutrition</dt><dd>5</dd></div>
+            <div class="stat"><dt>Best stage</dt><dd>Late parr</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <div class="bestiary-group">
+        <h3>Human threats</h3>
+        <p>Land- and boat-based pressure that scales with habitat openness.</p>
+
+        <article class="entity">
+          <div class="entity-head">
+            <h4>Fisherman</h4>
+            <p class="entity-role">Threat · river &amp; bank</p>
+          </div>
+          <p class="entity-desc">Wading or bank angler. Cast shadows, splash, and hooks. Disturbs lies, spikes stress, and can end fry through spawner if the player takes a lure or panics into open water.</p>
+          <dl class="stat-strip">
+            <div class="stat"><dt>Size / speed</dt><dd>Human · cast range</dd></div>
+            <div class="stat"><dt>Threat</dt><dd>6–9 by stage &amp; lure</dd></div>
+            <div class="stat"><dt>Nutrition</dt><dd>0</dd></div>
+            <div class="stat"><dt>Stress / habitat</dt><dd>8 · river, estuary banks</dd></div>
+          </dl>
+        </article>
+
+        <article class="entity">
+          <div class="entity-head">
+            <h4>Fishing boat</h4>
+            <p class="entity-role">Threat · ocean &amp; wide estuary</p>
+          </div>
+          <p class="entity-desc">Engine noise, nets, and lines. Area denial more than a single bite. Primary human threat for smolt leaving the mouth and for grilse / adult sea years.</p>
+          <dl class="stat-strip">
+            <div class="stat"><dt>Size / speed</dt><dd>XL · patrol</dd></div>
+            <div class="stat"><dt>Threat</dt><dd>8 vs smolt–adult</dd></div>
+            <div class="stat"><dt>Nutrition</dt><dd>0</dd></div>
+            <div class="stat"><dt>Stress / habitat</dt><dd>9 · estuary, open sea</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section id="loop">
+      <p class="chapter-label">Chapter 06</p>
+      <h2>Core loop</h2>
+      <p class="section-lead">
+        Every session answers three questions: Can you eat safely here? Can you grow enough
+        to leave? Can you still reach home when the river calls?
+      </p>
+      <div class="pillars">
+        <article class="pillar">
+          <h3>Survive</h3>
+          <p>Read current, cover, and silhouettes. Predators, nets, and drought are stage-specific — a threat that ends fry may only scare an adult.</p>
+        </article>
+        <article class="pillar">
+          <h3>Grow</h3>
+          <p>Match diet to age, convert food into mass and stage progress, and choose whether to linger for fat or push toward the next water.</p>
+        </article>
+        <article class="pillar">
+          <h3>Return</h3>
+          <p>Remember the natal scent trail. Spend your ocean gains on the climb. Spawn if you arrive whole enough — then the cycle can begin again.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="species">
+      <p class="chapter-label">Chapter 07</p>
+      <h2>Fish you may become</h2>
+      <p class="section-lead">
+        One journey template, several bodies. Salmon is the flagship; trout and kin can vary
+        how long they stay in freshwater, how bold the ocean years are, and what they prefer to eat.
+      </p>
+      <p>
+        Design intent: shared stage names and level spine, with per-species tuning for growth
+        speed, camouflage strength, salt tolerance timing, and preferred prey tables. That keeps
+        the fantasy coherent while giving replay a biological reason — not just a difficulty slider.
+      </p>
+    </section>
+
+    <section id="next">
+      <p class="chapter-label">Chapter 08</p>
+      <h2>What to decide next</h2>
+      <p class="section-lead">
+        Open questions to fill before prototypes harden. Capture answers here as the concept matures.
+      </p>
+      <ul class="open-list">
+        <li data-n="01">Camera &amp; control feel: side-scroll river lanes, top-down pools, or a hybrid that shifts by stage?</li>
+        <li data-n="02">How visible should smoltification and kype be as player-readable metamorphosis, not only lore?</li>
+        <li data-n="03">Is grilse a full alternate ending path, or a branching mid-game choice with weaker spawn rewards?</li>
+        <li data-n="04">How much ecology simulation vs. authored set-pieces in the estuary and waterfall climbs?</li>
+        <li data-n="05">Multiplayer or single life only — and does a successful spawn unlock a descendant run?</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Spawning Season</strong> — concept page for a life-cycle fish game. Content to be expanded as systems lock in.</p>
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll("main section");
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("in-view");
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+    );
+    sections.forEach((s) => io.observe(s));
+  </script>
+</body>
+</html>

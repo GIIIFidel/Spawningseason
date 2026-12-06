@@ -1,0 +1,32 @@
+{
+  "model": "nano-banana-2-lite",
+  "skipped": ["fisherman"],
+  "tasks": {
+    "small-trout": "01a24bbd-59db-77a6-8b00-12bc7e1ac805",
+    "trout": "01a24bbd-5ca8-7564-b4d0-432edf5c8aa4",
+    "pike": "01a24bbd-5f9a-7541-825f-a63ec1434768",
+    "bass": "01a24bbd-6297-7725-a7cc-e822d97268d7",
+    "kingfisher": "01a24bbd-6602-73f2-af9a-eb442fdc8ed6",
+    "heron": "01a24bbd-67b9-701b-8f1f-4a1e98c190a2",
+    "bear": "01a24bbd-6ab8-76cf-b9ff-eed9aa5d3f1e",
+    "dragonfly-larva": "01a24bbd-6d92-71ae-ad97-0b0459f4bbae",
+    "halibut": "01a24bbd-7c87-70b4-92d2-1f96e5273573",
+    "seal": "01a24bbd-7e5d-7718-b791-a151e2108cec",
+    "tuna": "01a24bbd-cb5d-7094-a40c-dd298ee2cc1f",
+    "mosquito-larva": "01a24bbd-cc4e-726c-b252-4970ff203c6d",
+    "gammarus": "01a24bbd-cda5-712c-a05c-826f0b1ac832",
+    "mayfly-larva": "01a24bbd-cfd5-721e-bca8-6ce86d7eab96",
+    "mayfly": "01a24bbd-d099-778b-8be2-c168a63d2429",
+    "caddis-larva": "01a24bbd-d267-7152-a8b8-afff8f91d3f3",
+    "caddis": "01a24bbd-d459-7695-aca1-cce96d82571d",
+    "leech": "01a24bbd-d77a-7402-b6e6-52944596d5c3",
+    "herring": "01a24bbe-223f-7258-a94e-c1b82fd184f5",
+    "cod-m": "01a24bbe-2454-70e0-b444-f1a1110310ac",
+    "cod-l": "01a24bbe-2805-75ac-90ce-3aac08ab3189",
+    "plankton": "01a24bbe-2a89-7393-93df-c6661c1e23af",
+    "small-insects": "01a24bbe-2d0c-7418-9aff-304518c56722",
+    "net": "01a24bbe-307b-737b-828c-70a033a20882",
+    "fishing-boat": "01a24bbe-33f9-7709-8afb-22c13b2ff028"
+  },
+  "notes": "Multi-view subjects have _0 _1 _2 (front/side/back). Props are single images. Fisherman skipped."
+}
