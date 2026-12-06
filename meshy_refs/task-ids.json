@@ -26,23 +26,90 @@
     "bass": "01a24bbd-6297-7725-a7cc-e822d97268d7",
     "kingfisher": "01a24bbd-6602-73f2-af9a-eb442fdc8ed6",
     "heron": "01a24bbd-67b9-701b-8f1f-4a1e98c190a2",
-    "bear": "01a24bbd-6ab8-76cf-b9ff-eed9aa5d3f1e",
+    "bear": "01a24be3-03b9-7478-9821-1a0af0fb41bc",
     "dragonfly-larva": "01a24bbd-6d92-71ae-ad97-0b0459f4bbae",
-    "halibut": "01a24bbd-7c87-70b4-92d2-1f96e5273573",
+    "halibut": "01a24be8-31ec-7496-a562-f1d7a1d73d2c",
+    "halibut-bottom": "01a24be8-35a5-727d-81a3-f715f09c0af0",
     "seal": "01a24bbd-7e5d-7718-b791-a151e2108cec",
     "tuna": "01a24bbd-cb5d-7094-a40c-dd298ee2cc1f",
     "mosquito-larva": "01a24bbd-cc4e-726c-b252-4970ff203c6d",
     "gammarus": "01a24bbd-cda5-712c-a05c-826f0b1ac832",
     "mayfly-larva": "01a24bbd-cfd5-721e-bca8-6ce86d7eab96",
-    "mayfly": "01a24bbd-d099-778b-8be2-c168a63d2429",
+    "mayfly": "01a24bea-4ed2-7554-8ae4-d376b8c3382c",
     "caddis-larva": "01a24bbd-d267-7152-a8b8-afff8f91d3f3",
-    "caddis": "01a24bbd-d459-7695-aca1-cce96d82571d",
+    "caddis": "01a24bea-5180-77ec-b0b2-ee75436c6ddb",
     "leech": "01a24bbd-d77a-7402-b6e6-52944596d5c3",
     "herring": "01a24bbe-223f-7258-a94e-c1b82fd184f5",
     "cod-m": "01a24bbe-2454-70e0-b444-f1a1110310ac",
     "cod-l": "01a24bbe-2805-75ac-90ce-3aac08ab3189",
-    "plankton": "01a24bbe-2a89-7393-93df-c6661c1e23af",
-    "small-insects": "01a24bbe-2d0c-7418-9aff-304518c56722"
+    "plankton-swarm": "01a24bdd-82ce-7542-a604-981c8d9e3020",
+    "plankton-copepod": "01a24bdd-84a2-76fb-a97e-a3805124b90b",
+    "small-insects": "01a24be0-30ed-72d7-acf9-ba8826076d19",
+    "stage-alevin": "01a24bdf-3aef-73bd-ad26-9f8bfed563f8",
+    "stage-fry": "01a24bdf-3cee-7772-bcf6-faf0d6e16cd4",
+    "stage-parr": "01a24bdf-3e57-71bf-bbc3-62cf1ed60428",
+    "stage-smolt": "01a24bdf-3f8b-77e4-89e6-a2d93962867d",
+    "stage-grilse": "01a24bdf-41f5-77b1-97a4-2d42314e008f",
+    "stage-adult": "01a24bdf-43b3-746c-a62d-6c090d5e7041",
+    "stage-spawner": "01a24bdf-4576-727e-9acf-384995119a8d"
   },
-  "notes": "Multi-view subjects have _0 _1 _2 (front/side/back). Net removed from active set for remake. Fishing boat marked pending. Fisherman skipped."
+  "archived": {
+    "plankton-old": {
+      "task_id": "01a24bbe-2a89-7393-93df-c6661c1e23af",
+      "file": "pending/plankton-old.png"
+    },
+    "small-insects-old": {
+      "task_id": "01a24bbe-2d0c-7418-9aff-304518c56722",
+      "file": "pending/small-insects.png",
+      "note": "Replaced by mosquito-like fly / midge multi-view (front/side/back)."
+    },
+    "halibut-old": {
+      "task_id": "01a24bbd-7c87-70b4-92d2-1f96e5273573",
+      "files": [
+        "pending/halibut_0.png",
+        "pending/halibut_1.png",
+        "pending/halibut_2.png"
+      ],
+      "note": "Earlier flatfish pass; later superseded again."
+    },
+    "halibut-platform": {
+      "task_id": "01a24be2-c6cc-736b-8fca-bab92d7427c3",
+      "bottom_task_id": "01a24be3-1c56-70e1-813c-61ae19d4d9ad",
+      "files": [
+        "pending/halibut_0_20261206_161020.png",
+        "pending/halibut_1_20261206_161020.png",
+        "pending/halibut_2_20261206_161020.png",
+        "pending/halibut_3_20261206_161020.png"
+      ],
+      "note": "Replaced: sat on pedestal/ground plane; redrawn as isolated floating fish only (no platform/props)."
+    },
+    "bear-with-fish": {
+      "task_id": "01a24bbd-6ab8-76cf-b9ff-eed9aa5d3f1e",
+      "files": [
+        "pending/bear_0_20261206_160449.png",
+        "pending/bear_1_20261206_160449.png",
+        "pending/bear_2_20261206_160449.png"
+      ],
+      "note": "Replaced by empty-paw multi-view (no fish/salmon in paws or mouth)."
+    },
+    "mayfly-with-props": {
+      "task_id": "01a24bbd-d099-778b-8be2-c168a63d2429",
+      "files": [
+        "pending/mayfly_0_20261206_161245.png",
+        "pending/mayfly_1_20261206_161245.png",
+        "pending/mayfly_2_20261206_161245.png"
+      ],
+      "note": "Replaced by insect-only floating adult (no rock/branch/leaf/perch)."
+    },
+    "caddis-with-props": {
+      "task_id": "01a24bbd-d459-7695-aca1-cce96d82571d",
+      "files": [
+        "pending/caddis_0_20261206_161245.png",
+        "pending/caddis_1_20261206_161245.png",
+        "pending/caddis_2_20261206_161245.png"
+      ],
+      "note": "Replaced by insect-only floating adult (no twig/branch/leaf/perch)."
+    }
+  },
+  "notes": "Life-stage multi-views added (alevin→spawner). Plankton is swarm+copepod. Small insects (surface) remade as mosquito-like fly multi-view. Halibut redrawn isolated (no platform/ground) with flatfish anatomy + mottled dorsal + pale blind Bottom view. Bear remade empty-paw (no fish). Adult mayfly + caddis redrawn insect-only (no perch/props); larvae unchanged. Net pending remake. Fishing boat pending. Fisherman skipped."
 }
